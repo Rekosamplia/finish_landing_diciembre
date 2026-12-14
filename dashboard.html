@@ -137,7 +137,6 @@ tr:last-child td{border-bottom:0}
   <span class="sp"></span>
   <a class="tbtn" id="btnSheet" href="#" target="_blank" rel="noopener" hidden>Abrir Google Sheet</a>
   <button class="tbtn" id="btnRefresh" type="button" hidden>Actualizar</button>
-  <button class="tbtn" id="btnCsv" type="button" hidden>Descargar CSV</button>
   <button class="tbtn" id="btnOut" type="button" hidden>Salir</button>
 </div></header>
 
@@ -427,20 +426,9 @@ document.addEventListener("pointermove", e => { if(tip.style.opacity !== "1") re
 document.addEventListener("pointerleave", () => tip.style.opacity = 0);
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { const c = $("#dayc"); if(c) c.innerHTML = dayChart(filtered()); }, 150); });
 
-/* CSV de las visitas filtradas (separador ; para Excel en español) */
-function downloadCsv(){
-  const head = ["Inicio","Visita","Visitante","Recurrente","Dispositivo","Origen","utm_medium","utm_campaign","Secciones vistas","Scroll %","Tiempo (s)","FAQ abiertas","Clics Participar","Botones","Otros clics"];
-  const q = v => `"${String(v??"").replace(/"/g,'""')}"`;
-  const lines = [head.map(q).join(";"), ...tableRows().map(s=>[fmtDT(s.inicio),s.id,s.visitante,s.recurrente?"Sí":"No",s.dispositivo,s.origen,s.medio,s.campana,
-    [...s.secciones].join(" | "),s.scroll,s.tiempo,s.faqs.join(" | "),s.clics.length,s.clics.map(c=>BOTONES[c]||c).join(" | "),[...s.menu,...s.enlaces].join(" | ")].map(q).join(";"))];
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob(["﻿"+lines.join("\r\n")], {type:"text/csv;charset=utf-8"}));
-  a.download = `landing-finish-diamond-${dayKey(new Date())}.csv`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
-}
-
 /* ---------- Acceso ---------- */
 function showLogin(msg=""){
-  ["btnRefresh","btnCsv","btnOut"].forEach(id => document.getElementById(id).hidden = true);
+  ["btnRefresh","btnOut"].forEach(id => document.getElementById(id).hidden = true);
   main.innerHTML = `<form class="login" id="login"><h2>Acceso al informe</h2><p>Introduce la clave del dashboard (la definida en el script de Google como <code>CLAVE_DASHBOARD</code>).</p>
     <label class="sr" for="clave">Clave</label><input id="clave" type="password" autocomplete="current-password" placeholder="Clave" required>
     <button type="submit">Entrar</button><div class="err" role="alert">${esc(msg)}</div></form>`;
@@ -458,7 +446,6 @@ async function start(clave){
       document.getElementById("upd").textContent = "Actualizado " + fmtDT(d.actualizado);
     }
     document.getElementById("btnRefresh").hidden = demo; document.getElementById("btnOut").hidden = demo;
-    document.getElementById("btnCsv").hidden = false;
     render();
   }catch(err){
     store.del(KEY_STORE);
@@ -467,7 +454,6 @@ async function start(clave){
 }
 if(SHEET_URL){ const b = document.getElementById("btnSheet"); b.href = SHEET_URL; b.hidden = false; }
 document.getElementById("btnRefresh").onclick = () => start(store.get(KEY_STORE));
-document.getElementById("btnCsv").onclick = downloadCsv;
 document.getElementById("btnOut").onclick = () => { store.del(KEY_STORE); showLogin(); };
 start(store.get(KEY_STORE));
 </script>
