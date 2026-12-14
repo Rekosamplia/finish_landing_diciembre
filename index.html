@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gana un diamante con Finish Diamond · El Club Carrefour</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="description" content="Por ser socio de El Club Carrefour, compra 1 pack de Finish Diamond, sube tu ticket y entra en el sorteo de un diamante.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#0b56b3;
+    --blue-deep:#0a3d8a;
+    --navy:#1d3463;
+    --navy-deep:#14264b;
+    --red:#d81e28;
+    --yellow:#ffe500;
+    --gold-1:#8a6a2a;
+    --gold-2:#e9cf8a;
+    --gold-3:#fff3cf;
+    --white:#ffffff;
+    --radius:999px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Montserrat",system-ui,sans-serif;
+    color:var(--white);
+    background:var(--navy-deep);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.45;
+  }
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  .wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+
+  /* Fondo con haces de luz diagonales, como el key visual */
+  .beams{
+    position:relative;isolation:isolate;overflow:hidden;
+    background:
+      radial-gradient(120% 80% at 70% 10%, #1c6fd1 0%, transparent 60%),
+      linear-gradient(160deg, var(--blue) 0%, var(--blue-deep) 55%, #0b3172 100%);
+  }
+  .beams::before,.beams::after{
+    content:"";position:absolute;inset:-40%;z-index:-1;pointer-events:none;
+    background:
+      linear-gradient(115deg, transparent 47.6%, rgba(255,255,255,.55) 48%, rgba(255,255,255,0) 48.6%),
+      linear-gradient(115deg, transparent 57.8%, rgba(160,210,255,.35) 58%, transparent 58.5%),
+      linear-gradient(65deg,  transparent 38.7%, rgba(160,210,255,.30) 39%, transparent 39.4%),
+      linear-gradient(65deg,  transparent 66.7%, rgba(255,255,255,.35) 67%, transparent 67.4%);
+    filter:blur(.4px);
+  }
+  .beams::after{
+    background:
+      radial-gradient(4px 4px at 18% 30%, #fff, transparent 70%),
+      radial-gradient(3px 3px at 82% 22%, #fff, transparent 70%),
+      radial-gradient(3px 3px at 64% 78%, #fff, transparent 70%),
+      radial-gradient(2px 2px at 30% 85%, #fff, transparent 70%);
+    inset:0;animation:twinkle 4s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle{from{opacity:.35}to{opacity:1}}
+
+  /* ---------- Barra superior ---------- */
+  .topbar{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    background:rgba(20,38,75,.92);backdrop-filter:blur(8px);
+    border-bottom:3px solid var(--red);
+    transform:translateY(-110%);transition:transform .35s ease;
+  }
+  .topbar.show{transform:none}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px}
+  .nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0}
+  .nav-logo img{height:42px;width:auto}
+  .topbar nav{display:flex;gap:22px;font-size:14px;font-weight:600}
+  .topbar nav a{text-decoration:none;opacity:.85}
+  .topbar nav a:hover{opacity:1}
+
+  /* ---------- Botones ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+    font:700 clamp(16px,1.6vw,20px)/1 "Montserrat",sans-serif;
+    padding:.95em 1.8em;border-radius:var(--radius);
+    text-decoration:none;cursor:pointer;border:0;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s;
+  }
+  .btn-red{
+    background:var(--red);color:#fff;
+    box-shadow:0 0 0 3px #fff inset, 0 8px 24px rgba(0,0,0,.35);
+  }
+  .btn-red:hover{transform:translateY(-2px);box-shadow:0 0 0 3px #fff inset,0 12px 28px rgba(0,0,0,.4)}
+  .btn-ghost{background:transparent;color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.7) inset}
+  .btn-ghost:hover{background:rgba(255,255,255,.1)}
+  .btn-sm{font-size:14px;padding:.75em 1.3em}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;background:#0b4fa6 url(assets/kv-vertical.jpg) center top/cover no-repeat;
+    aspect-ratio:1043/1800;width:100%;
+  }
+  .hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .hero-nav{position:absolute;inset:0 0 auto 0;display:none}
+  .hero-nav .wrap{display:flex;justify-content:flex-end;align-items:center;gap:26px;height:76px}
+  .hero-nav a:not(.btn){text-decoration:none;font-weight:700;font-size:15px;text-shadow:0 2px 8px rgba(0,0,0,.45);opacity:.92}
+  .hero-nav a:not(.btn):hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+  @media (min-width:861px){
+    .hero{background-image:url(assets/kv-horizontal.jpg);aspect-ratio:2400/1119;background-size:cover}
+    .hero-nav{display:block}
+  }
+
+  /* ---------- Etiquetas ---------- */
+  .eyebrow{
+    display:inline-block;background:var(--yellow);color:var(--red);
+    font-weight:900;font-size:clamp(15px,1.5vw,19px);letter-spacing:.04em;
+    padding:.35em 1.1em .35em .8em;
+    clip-path:polygon(0 0,100% 0,92% 100%,0 100%);
+    margin-bottom:18px;
+  }
+  .gold-tag{
+    display:inline-block;position:relative;
+    font-weight:900;letter-spacing:.06em;color:var(--navy);
+    padding:.25em 1.2em;
+    background:linear-gradient(100deg,var(--gold-1) 0%,var(--gold-2) 22%,var(--gold-3) 50%,var(--gold-2) 75%,var(--gold-1) 100%);
+    clip-path:polygon(4% 0,100% 0,96% 100%,0 100%);
+  }
+  h2{
+    font-weight:900;text-transform:uppercase;line-height:1.05;
+    font-size:clamp(30px,4.6vw,56px);letter-spacing:.01em;
+    text-shadow:0 3px 18px rgba(0,0,0,.25);
+  }
+  .lead{font-size:clamp(16px,1.6vw,19px);font-weight:500;opacity:.92;max-width:58ch}
+
+  section{padding:clamp(64px,9vw,120px) 0}
+
+  /* ---------- Cómo participar ---------- */
+  .steps-sec{background:var(--navy);border-top:6px solid var(--red);text-align:center}
+  @media (min-width:861px){.steps-sec{border-top:0}} /* en escritorio la línea roja ya viene en el KV */
+  .steps-sec h2{margin-bottom:12px}
+  .steps-sec .lead{margin:0 auto 56px}
+  .steps{
+    list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;position:relative;
+  }
+  .steps::before{
+    content:"";position:absolute;top:44px;left:16%;right:16%;height:6px;background:var(--red);z-index:0;
+  }
+  .step{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:20px}
+  .step .num{
+    width:88px;height:88px;border-radius:50%;
+    display:grid;place-items:center;
+    background:var(--red);border:4px solid #fff;
+    font-weight:900;font-size:44px;
+    box-shadow:0 8px 24px rgba(0,0,0,.35);
+  }
+  .step p{font-size:clamp(17px,1.7vw,21px);font-weight:500;max-width:16ch}
+  .step p b{font-weight:800}
+
+  /* ---------- Premio ---------- */
+  .prize .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,80px);align-items:center}
+  .prize h2 em{font-style:normal;display:block;font-size:.55em;margin-top:.35em;opacity:.95}
+  .prize .lead{margin:22px 0 0}
+  .gem-stage{position:relative;display:grid;place-items:center;aspect-ratio:5/4}
+  .gem-stage::before{
+    content:"";position:absolute;inset:8%;border-radius:50%;
+    background:radial-gradient(circle, rgba(255,255,255,.55) 0%, rgba(140,200,255,.25) 35%, transparent 70%);
+    animation:pulse 3.5s ease-in-out infinite;
+  }
+  @keyframes pulse{50%{transform:scale(1.08);opacity:.75}}
+  .gem{width:100%;position:relative;filter:drop-shadow(0 34px 34px rgba(0,10,40,.45)) drop-shadow(0 0 40px rgba(170,215,255,.35));animation:float 6s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-14px)}}
+  .spark{position:absolute;width:70px;aspect-ratio:1;pointer-events:none;animation:spark 2.6s ease-in-out infinite}
+  .spark::before,.spark::after{content:"";position:absolute;inset:0;margin:auto;background:#fff;border-radius:50%;filter:blur(.3px)}
+  .spark::before{width:100%;height:3px}
+  .spark::after{width:3px;height:100%}
+  .spark i{position:absolute;inset:35%;border-radius:50%;background:#fff;box-shadow:0 0 18px 6px rgba(255,255,255,.9)}
+  .s1{top:24%;right:22%}
+  .s2{top:40%;left:6%;width:46px;animation-delay:.9s}
+  .s3{top:30%;left:44%;width:40px;animation-delay:1.6s}
+  @keyframes spark{0%,100%{transform:scale(.4) rotate(0);opacity:.2}50%{transform:scale(1) rotate(45deg);opacity:1}}
+
+  /* ---------- Producto ---------- */
+  .product{background:linear-gradient(180deg,#0e3d84 0%,var(--navy) 100%)}
+  .product .head{text-align:center;margin-bottom:56px}
+  .product .head .gold-tag{font-size:clamp(28px,4vw,48px);margin:10px 0 18px}
+  .product .head .lead{margin:0 auto}
+  .product-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:center}
+  .pack{
+    filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));
+    transform:rotate(-3deg);width:100%;max-width:500px;margin-inline:auto;
+  }
+  .claims{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;min-width:0}
+  .claim{
+    display:grid;grid-template-columns:96px 1fr;gap:20px;align-items:center;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
+    border-radius:20px;padding:16px 20px 16px 16px;
+  }
+  .claim .ico{
+    width:96px;height:96px;border-radius:16px;overflow:hidden;
+    display:grid;place-items:center;font-weight:900;font-size:30px;
+    background:linear-gradient(135deg,var(--gold-1),var(--gold-2) 45%,var(--gold-3));color:var(--navy);
+  }
+  .claim .ico img{width:100%;height:100%;object-fit:cover}
+  .claim h3{font-size:clamp(18px,1.8vw,22px);font-weight:800;text-transform:uppercase;line-height:1.15}
+  .claim p{font-size:15px;opacity:.85;margin-top:4px}
+  .claim sup{font-size:.55em}
+
+  .pans{
+    display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,70px);align-items:center;
+    margin-top:clamp(56px,8vw,100px);padding:clamp(28px,4vw,48px);border-radius:28px;
+    background:radial-gradient(90% 120% at 20% 40%,rgba(120,190,255,.28),transparent 60%),linear-gradient(135deg,#0f5bb5,#0b3a80);
+    border:1px solid rgba(255,255,255,.18);overflow:hidden;
+  }
+  .pan{width:100%;max-width:300px;margin-inline:auto;transform:rotate(-14deg);filter:drop-shadow(0 26px 30px rgba(0,0,0,.45))}
+  .red-tag{
+    display:inline-block;background:var(--red);color:#fff;font-weight:900;letter-spacing:.04em;
+    font-size:clamp(16px,1.8vw,22px);padding:.3em 1.1em;clip-path:polygon(5% 0,100% 0,95% 100%,0 100%);
+  }
+  .pans-title{font-weight:900;text-transform:uppercase;font-size:clamp(32px,4.6vw,58px);line-height:1;margin:14px 0 18px}
+  .pans .lead sup{font-size:.6em}
+
+  /* ---------- FAQ ---------- */
+  .faq{background:var(--navy-deep)}
+  .faq h2{text-align:center;margin-bottom:44px}
+  .faq-list{max-width:820px;margin-inline:auto;display:grid;gap:14px}
+  details{
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+    border-radius:18px;padding:0 24px;transition:background .2s;
+  }
+  details[open]{background:rgba(255,255,255,.1)}
+  summary{
+    list-style:none;cursor:pointer;padding:22px 36px 22px 0;position:relative;
+    font-weight:700;font-size:clamp(16px,1.5vw,18px);
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{
+    content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);
+    width:30px;height:30px;border-radius:50%;background:var(--red);
+    display:grid;place-items:center;font-size:22px;font-weight:700;transition:transform .2s;
+  }
+  details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+  details p{padding:0 0 22px;opacity:.88;font-size:15.5px;max-width:68ch}
+
+  /* ---------- Footer ---------- */
+  footer{background:#0d1a35;border-top:6px solid var(--red);padding:56px 0 100px;font-size:12.5px;color:rgba(255,255,255,.7)}
+  footer .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:28px}
+  footer .brand{display:block;height:52px;width:auto}
+  footer .brand + p{margin-top:10px;font-size:14px;max-width:34ch}
+  footer h4{color:#fff;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+  footer ul{list-style:none;display:grid;gap:10px;font-size:14px;font-weight:600}
+  footer ul a,footer ul button{color:rgba(255,255,255,.85);text-decoration:none;background:none;border:0;font:inherit;cursor:pointer;padding:0;text-align:left}
+  footer ul a:hover,footer ul button:hover{color:#fff;text-decoration:underline}
+  footer .legal{display:grid;gap:10px}
+  footer .bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:22px}
+  @media (max-width:860px){footer .cols{grid-template-columns:1fr;gap:28px}}
+
+  /* Banner de cookies */
+  .cookies{
+    position:fixed;left:16px;right:16px;bottom:16px;z-index:80;max-width:720px;margin-inline:auto;
+    background:#fff;color:#14264b;border-radius:18px;padding:20px 22px;
+    box-shadow:0 18px 50px rgba(0,0,0,.45);display:none;gap:16px;align-items:center;flex-wrap:wrap;
+  }
+  .cookies.show{display:flex}
+  .cookies p{flex:1 1 320px;font-size:14px;font-weight:500}
+  .cookies p a{color:var(--red);font-weight:700}
+  .cookies .acts{display:flex;gap:10px;flex-wrap:wrap}
+  .cookies .btn{font-size:14px;padding:.75em 1.2em}
+  .cookies .btn-line{background:#fff;color:#14264b;box-shadow:0 0 0 2px #14264b inset}
+
+  /* Movimiento ligado al scroll (lo calcula el script; usa translate/rotate para no pisar las animaciones) */
+  .gem-stage{perspective:1100px}
+  .gem-stage,.gem,.pack,.pan,.claim,.steps .num{will-change:translate,rotate}
+  .beams::before{translate:0 calc(var(--p,0) * 90px)}
+
+  /* ---------- Preloader ---------- */
+  .preloader{
+    position:fixed;inset:0;z-index:200;display:grid;place-items:center;
+    background:radial-gradient(70% 60% at 50% 45%,#1a6fd0 0%,#0b3d8a 55%,#081f4a 100%);
+    transition:opacity .55s ease, visibility .55s ease;
+  }
+  .preloader.hide{opacity:0;visibility:hidden;pointer-events:none}
+  /* Bucle de 3,2 s: aparece el logo, se va, aparece el diamante con brillo, se va… */
+  .pl-stage{position:relative;width:min(240px,62vw);aspect-ratio:5/3;display:grid;place-items:center}
+  .pl-logo,.pl-diamond{position:absolute;opacity:0;will-change:opacity,transform}
+  .pl-logo{width:78%;filter:drop-shadow(0 12px 22px rgba(0,0,0,.45));animation:plLogo 3.2s ease-in-out infinite}
+  .pl-diamond{width:46%;aspect-ratio:1600/1108;animation:plDiamond 3.2s ease-in-out infinite}
+  .pl-gem{width:100%;display:block;filter:drop-shadow(0 0 22px rgba(170,215,255,.55))}
+  @keyframes plLogo{
+    0%{opacity:0;transform:scale(.6)} 10%{opacity:1;transform:scale(1.06)} 16%{transform:scale(1)}
+    40%{opacity:1;transform:scale(1)} 50%,100%{opacity:0;transform:scale(.85)}
+  }
+  @keyframes plDiamond{
+    0%,50%{opacity:0;transform:scale(.6) rotate(-14deg)} 60%{opacity:1;transform:scale(1.08) rotate(0)} 66%{transform:scale(1)}
+    90%{opacity:1;transform:scale(1)} 100%{opacity:0;transform:scale(.85)}
+  }
+  .pl-shine{position:absolute;inset:0;overflow:hidden;pointer-events:none;
+    -webkit-mask:url(assets/diamante.webp) center/contain no-repeat;mask:url(assets/diamante.webp) center/contain no-repeat}
+  .pl-shine::before{content:"";position:absolute;top:0;bottom:0;width:40%;left:-45%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.95),transparent);animation:plShine 3.2s ease-in-out infinite}
+  @keyframes plShine{0%,62%{left:-45%}84%,100%{left:110%}}
+  .pl-spark{position:absolute;width:30px;aspect-ratio:1;opacity:0;animation:plSpark 3.2s ease-in-out infinite}
+  .pl-spark::before,.pl-spark::after{content:"";position:absolute;inset:0;margin:auto;background:#fff;border-radius:50%}
+  .pl-spark::before{width:100%;height:2px}
+  .pl-spark::after{width:2px;height:100%}
+  .pl-spark i{position:absolute;inset:36%;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px rgba(255,255,255,.9)}
+  .pl-spark:nth-child(3){top:-14%;left:8%}
+  .pl-spark:nth-child(4){top:-22%;right:2%;width:24px;animation-delay:.25s}
+  .pl-spark:nth-child(5){top:30%;right:-18%;width:20px;animation-delay:.5s}
+  @keyframes plSpark{0%,58%{opacity:0;transform:scale(.2) rotate(0)}68%{opacity:1;transform:scale(1) rotate(45deg)}80%,100%{opacity:0;transform:scale(.3) rotate(90deg)}}
+  .pl-text{position:absolute;bottom:-40px;left:0;right:0;text-align:center;font-weight:700;font-size:13px;letter-spacing:.18em;color:rgba(255,255,255,.75);text-transform:uppercase}
+  @media (prefers-reduced-motion:reduce){.pl-logo{opacity:1!important}.pl-diamond{display:none}}
+
+  /* ---------- Modales legales ---------- */
+  .legal-modal{
+    width:min(780px,calc(100% - 24px));max-height:min(86vh,900px);padding:0;border:0;border-radius:22px;
+    background:#fff;color:#14264b;box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden;
+  }
+  .legal-modal[open]{display:flex;flex-direction:column;animation:modalIn .3s cubic-bezier(.2,.8,.2,1)}
+  .legal-modal::backdrop{background:rgba(8,18,40,.72);backdrop-filter:blur(4px)}
+  @keyframes modalIn{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+  .lm-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 26px;background:var(--navy-deep);color:#fff;border-bottom:4px solid var(--red)}
+  .lm-head h2{font-size:clamp(18px,2.2vw,24px);text-shadow:none;line-height:1.15}
+  .lm-close{appearance:none;border:0;cursor:pointer;flex:none;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:24px;line-height:1;display:grid;place-items:center}
+  .lm-close:hover{background:var(--red)}
+  .lm-close:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+  .lm-body{overflow-y:auto;padding:24px 28px 32px;font-size:15px;line-height:1.6;overscroll-behavior:contain}
+  .lm-body h3{font-size:16px;font-weight:800;margin:22px 0 6px;color:var(--navy)}
+  .lm-body h3:first-child{margin-top:0}
+  .lm-body p,.lm-body li{color:#33416a}
+  .lm-body p + p{margin-top:8px}
+  .lm-body ul,.lm-body ol{padding-left:20px;margin:6px 0}
+  .lm-body li + li{margin-top:4px}
+  .lm-body a{color:var(--red);font-weight:600}
+  .lm-body table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+  .lm-body th,.lm-body td{border:1px solid #dfe5f0;padding:8px 10px;text-align:left;vertical-align:top}
+  .lm-body th{background:#f2f5fb;color:var(--navy)}
+  .lm-body .tbd{background:#fff4b8;outline-color:#d9b400;color:#14264b}
+  .lm-note{background:#f2f5fb;border-left:4px solid var(--red);border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:18px}
+  .lm-updated{font-size:12.5px;color:#7c86a3;margin-top:22px}
+  body.modal-open{overflow:hidden}
+  @media (max-width:560px){.legal-modal{border-radius:18px}.lm-head{padding:16px 18px}.lm-body{padding:18px 18px 26px;font-size:14.5px}}
+
+  /* Placeholders a completar */
+  .tbd{background:rgba(255,229,0,.18);outline:1px dashed var(--yellow);border-radius:4px;padding:0 .25em}
+
+  /* CTA flotante sticky: visible desde que se entra, en móvil y escritorio */
+  .float-cta{position:fixed;left:16px;right:16px;bottom:16px;z-index:60}
+  .float-cta .btn{width:100%}
+  @media (min-width:861px){
+    .float-cta{left:50%;right:auto;bottom:24px;transform:translateX(-50%)}
+    .float-cta .btn{width:auto;min-width:340px}
+  }
+
+  /* Animación de entrada */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+
+  @media (max-width:860px){
+    .topbar nav{display:none}
+    .prize .wrap,.product-grid{grid-template-columns:minmax(0,1fr)}
+    .pack{max-width:min(340px,82%)}
+    .product .head{margin-bottom:36px}
+    .product .head .gold-tag{font-size:clamp(20px,6.4vw,34px);white-space:nowrap}
+    .nav-logo img{height:36px}
+    .topbar .wrap{height:58px}
+    .gem-stage{width:min(100%,360px);aspect-ratio:3/2}
+    .gem-stage::before{inset:0 10%}
+    .step p{max-width:20ch}
+    .prize .gem-stage{max-width:420px;margin-inline:auto;order:-1}
+    .prize{text-align:center}
+    .prize .lead{margin-inline:auto}
+    .steps{grid-template-columns:1fr;gap:34px}
+    .steps::before{top:0;bottom:0;left:50%;right:auto;width:6px;height:auto;transform:translateX(-50%)}
+    .step{background:var(--navy);padding:6px 0}
+    .pans{grid-template-columns:minmax(0,1fr);text-align:center}
+    .pan{max-width:180px}
+    .pans .lead{margin-inline:auto}
+    .claim{grid-template-columns:64px minmax(0,1fr);gap:14px;padding:14px;border-radius:16px}
+    .claim .ico{width:64px;height:64px;font-size:20px;border-radius:12px}
+    .claim h3{font-size:16px}
+    .claim p{font-size:14px}
+  }
+</style>
+</head>
+<body>
+
+<div class="preloader" id="preloader" role="status" aria-live="polite">
+  <div class="pl-stage">
+    <img class="pl-logo" src="assets/finish-logo.png" alt="Finish">
+    <span class="pl-diamond" aria-hidden="true">
+      <img class="pl-gem" src="assets/diamante.webp" alt="">
+      <span class="pl-shine"></span>
+      <span class="pl-spark"><i></i></span><span class="pl-spark"><i></i></span><span class="pl-spark"><i></i></span>
+    </span>
+    <span class="pl-text" id="plText">Cargando</span>
+  </div>
+</div>
+
+<header class="topbar" id="topbar">
+  <div class="wrap">
+    <a class="nav-logo" href="#" aria-label="Finish · Volver arriba">
+      <img src="assets/finish-logo.png" width="500" height="335" alt="Finish">
+    </a>
+    <nav>
+      <a href="#participar">Cómo participar</a>
+      <a href="#premio">El premio</a>
+      <a href="#producto">Finish Diamond</a>
+      <a href="#faq">Preguntas</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO: key visual oficial de fondo -->
+  <header class="hero" role="img" aria-label="Nuevo. Por ser socio de El Club Carrefour, gana un diamante con la compra de Finish Diamond.">
+    <h1>Por ser socio de El Club Carrefour, gana un diamante con la compra de Finish Diamond</h1>
+    <nav class="hero-nav" aria-label="Principal">
+      <div class="wrap">
+        <a href="#participar">Cómo participar</a>
+        <a href="#premio">El premio</a>
+        <a href="#producto">Finish Diamond</a>
+        <a href="#faq">Preguntas</a>
+      </div>
+    </nav>
+  </header>
+<main>
+
+  <!-- CÓMO PARTICIPAR -->
+  <section class="steps-sec" id="participar">
+    <div class="wrap">
+      <h2 class="reveal">Cómo participar</h2>
+      <p class="lead reveal">Tres pasos y ya estás dentro del sorteo. Guarda el ticket de compra: lo necesitarás para participar.</p>
+      <ol class="steps">
+        <li class="step reveal"><span class="num">1</span><p><b>Compra</b> 1 pack Finish Diamond</p></li>
+        <li class="step reveal"><span class="num">2</span><p><b>Pasa</b> tu tarjeta de El Club Carrefour en caja</p></li>
+        <li class="step reveal"><span class="num">3</span><p><b>Rellena</b> tus datos, <b>sube</b> el ticket y entra en el sorteo</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- EL PREMIO -->
+  <section class="prize beams" id="premio">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">EL PREMIO</span>
+        <h2>Gana un diamante <em>con la compra de Finish Diamond</em></h2>
+        <p class="lead">Brillo de verdad, dentro y fuera del lavavajillas. Cada compra de Finish Diamond con tu tarjeta de El Club Carrefour es una participación para llevarte un diamante auténtico.</p>
+      </div>
+      <div class="gem-stage reveal" aria-hidden="true">
+        <img class="gem" src="assets/diamante.webp" width="1600" height="1108" alt="">
+        <span class="spark s1"><i></i></span>
+        <span class="spark s2"><i></i></span>
+        <span class="spark s3"><i></i></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTO -->
+  <section class="product" id="producto">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">NUEVO</span><br>
+        <span class="gold-tag">FINISH DIAMOND</span>
+        <p class="lead">La mejor limpieza y brillo de la gama Finish<sup>2</sup>, ahora con una Powerball 3 veces más grande<sup>1</sup>.</p>
+      </div>
+      <div class="product-grid">
+        <img class="pack reveal" src="assets/pack.webp" width="882" height="1100" alt="Pack de Finish Powerball Ultimate Diamond">
+        <div class="claims">
+          <div class="claim reveal">
+            <div class="ico"><img src="assets/powerball.jpg" alt=""></div>
+            <div><h3>Powerball 3x más grande<sup>1</sup></h3><p>Más poder concentrado en cada pastilla.</p></div>
+          </div>
+          <div class="claim reveal">
+            <div class="ico">Nº1</div>
+            <div><h3>Contra manchas difíciles</h3><p>Elimina restos incrustados y es eficaz en sartenes, incluso en ciclos cortos.</p></div>
+          </div>
+          <div class="claim reveal">
+            <div class="ico">✦</div>
+            <div><h3>La mejor limpieza y brillo<sup>2</sup></h3><p>Vajilla y cristalería relucientes, lavado tras lavado.</p></div>
+          </div>
+          <div class="claim reveal">
+            <div class="ico">#1</div>
+            <div><h3>Marca nº1<sup>3</sup></h3><p>La marca de lavavajillas automático más vendida.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="pans" id="ollas">
+        <img class="pan reveal" src="assets/sarten.webp" width="712" height="1200" alt="Sartén limpia con una pastilla Finish Diamond">
+        <div class="reveal">
+          <span class="red-tag">NUESTRO Nº1</span>
+          <h3 class="pans-title">En ollas<br>y sartenes</h3>
+          <p class="lead">Grasa quemada, restos pegados, fondos imposibles… Finish Diamond arranca la suciedad más difícil de ollas y sartenes y deja la vajilla con <b>la mejor limpieza y brillo</b> de la gama Finish<sup>2</sup>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <h2 class="reveal">Preguntas frecuentes</h2>
+      <div class="faq-list">
+        <details class="reveal"><summary>¿Quién puede participar?</summary>
+          <p>Cualquier persona mayor de edad, residente en <span class="tbd">[territorio]</span> y socia de El Club Carrefour, que compre Finish Diamond durante el periodo promocional.</p></details>
+        <details class="reveal"><summary>¿Cómo participo?</summary>
+          <p>Después de comprar 1 pack de Finish Diamond pasando tu tarjeta de El Club Carrefour, pulsa «Quiero participar», rellena el formulario con tus datos y sube una foto del ticket de compra.</p></details>
+        <details class="reveal"><summary>¿Cuántas veces puedo participar?</summary>
+          <p>Cada compra válida de un pack de Finish Diamond con tu tarjeta suma una participación, <span class="tbd">[con un máximo de X por persona / sin límite]</span>.</p></details>
+        <details class="reveal"><summary>¿Vale la compra online?</summary>
+          <p><span class="tbd">[Sí / No]</span>, las compras en carrefour.es identificadas con tu cuenta de El Club Carrefour <span class="tbd">[también participan]</span>.</p></details>
+        <details class="reveal"><summary>¿Cuándo es el sorteo y cómo sabré si he ganado?</summary>
+          <p>El sorteo se celebrará el <span class="tbd">[fecha]</span> ante notario. Contactaremos con la persona ganadora a través de los datos de su cuenta de El Club Carrefour.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="bases">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <img class="brand" src="assets/finish-logo.png" width="500" height="335" alt="Finish">
+        <p>Sorteo de un diamante entre los socios de El Club Carrefour que compren Finish Diamond.</p>
+      </div>
+      <div>
+        <h4>Promoción</h4>
+        <ul>
+          <li><a href="#participar">Cómo participar</a></li>
+          <li><a href="#premio">El premio</a></li>
+          <li><a href="#producto">Finish Diamond</a></li>
+          <li><a href="#faq">Preguntas frecuentes</a></li>
+          <li><a href="#" data-todo="URL contacto">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#bases-legales" data-modal="m-bases">Bases legales del sorteo</a></li>
+          <li><a href="#privacidad" data-modal="m-privacidad">Política de privacidad</a></li>
+          <li><a href="#cookies" data-modal="m-cookies">Política de cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <p>Promoción válida del 1 de enero al 31 de diciembre de 2027 en <span class="tbd">[centros participantes]</span>, exclusiva para socios de El Club Carrefour mayores de 18 años. Consulta las <a href="#bases-legales" data-modal="m-bases">bases legales</a> completas. Más info en <a href="https://finishdiamante.es" target="_blank" rel="noopener">finishdiamante.es</a>.</p>
+      <p>1. vs Ultimate Plus basado en comparación de peso. 2. La mejor limpieza y brillo dentro de la gama Finish corresponde a Finish Ultimate Diamond. 3. La marca Finish es la nº1 en ventas globales por valor en la categoría de Lavavajillas Automático (fuente: datos Nielsen IQ RMS).</p>
+    </div>
+    <div class="bottom">
+      <p>© 2026 <span class="tbd">[Titular / razón social]</span>. Todos los derechos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="cookies" id="cookies" role="dialog" aria-label="Aviso de cookies">
+  <p>Usamos cookies propias y de terceros para el funcionamiento del sitio y, con tu consentimiento, para analítica. Más información en nuestra <a href="#cookies" data-modal="m-cookies">política de cookies</a>.</p>
+  <div class="acts">
+    <button class="btn btn-line" data-consent="rejected">Rechazar</button>
+    <button class="btn btn-line" data-consent="necessary">Solo necesarias</button>
+    <button class="btn btn-red" data-consent="accepted">Aceptar</button>
+  </div>
+</div>
+
+<!-- ---------- Modales legales ---------- -->
+<dialog class="legal-modal" id="m-bases" aria-labelledby="m-bases-t">
+  <div class="lm-head"><h2 id="m-bases-t">Bases legales del sorteo</h2><button class="lm-close" type="button" aria-label="Cerrar" data-close>×</button></div>
+  <div class="lm-body">
+    <p class="lm-note">Texto base pendiente de revisión legal. Los datos entre corchetes deben completarse antes de publicar.</p>
+    <h3>1. Entidad organizadora</h3>
+    <p><span class="tbd">[Razón social del organizador]</span>, con CIF <span class="tbd">[CIF]</span> y domicilio en <span class="tbd">[Domicilio social]</span> (en adelante, «el Organizador»), organiza la promoción «Gana un diamante con Finish Diamond» en colaboración con El Club Carrefour.</p>
+    <h3>2. Periodo promocional</h3>
+    <p>La promoción estará vigente desde el 1 de enero de 2027 hasta el 31 de diciembre de 2027, ambos incluidos.</p>
+    <h3>3. Ámbito y participantes</h3>
+    <p>Pueden participar las personas físicas mayores de 18 años, residentes en <span class="tbd">[territorio]</span>, que sean socias de El Club Carrefour. Quedan excluidos los empleados del Organizador, de Carrefour y de las agencias que intervienen en la promoción, así como sus familiares directos.</p>
+    <h3>4. Mecánica</h3>
+    <ol>
+      <li>Comprar al menos 1 pack de Finish Diamond durante el periodo promocional en <span class="tbd">[centros participantes / carrefour.es]</span>, identificándose con la tarjeta de El Club Carrefour.</li>
+      <li>Pulsar «¡Quiero participar!» en esta web y completar el formulario con los datos solicitados.</li>
+      <li>Subir una foto legible del ticket de compra, en el que deben verse la fecha, el establecimiento y el producto.</li>
+    </ol>
+    <p>Cada ticket válido da derecho a una participación, <span class="tbd">[con un máximo de X participaciones por persona / sin límite]</span>. Un mismo ticket solo puede registrarse una vez. El Organizador podrá solicitar el ticket original para validar la participación.</p>
+    <h3>5. Premio</h3>
+    <p>Se sorteará 1 diamante auténtico de <span class="tbd">[X quilates, talla, certificado]</span>, con un valor aproximado de <span class="tbd">[importe]</span> €. El premio no podrá canjearse por dinero ni por otro premio, y es personal e intransferible.</p>
+    <h3>6. Sorteo y comunicación al ganador</h3>
+    <p>El sorteo se realizará ante notario el <span class="tbd">[fecha del sorteo]</span> entre todas las participaciones válidas. Se elegirán 1 ganador y <span class="tbd">[X]</span> suplentes. Se contactará con la persona ganadora por email y teléfono; si no responde en un plazo de <span class="tbd">[X]</span> días naturales o no cumple los requisitos, el premio pasará al primer suplente.</p>
+    <h3>7. Fiscalidad</h3>
+    <p>El premio está sujeto a la normativa fiscal vigente. El Organizador practicará, en su caso, el ingreso a cuenta del IRPF correspondiente y emitirá el certificado oportuno a la persona ganadora.</p>
+    <h3>8. Protección de datos</h3>
+    <p>Los datos facilitados se tratarán según la <a href="#privacidad" data-modal="m-privacidad">Política de privacidad</a>, con la finalidad de gestionar la participación, el sorteo y la entrega del premio.</p>
+    <h3>9. Aceptación de las bases</h3>
+    <p>La participación implica la aceptación íntegra de estas bases. El Organizador se reserva el derecho de excluir participaciones fraudulentas o que incumplan estas bases, y de modificar la promoción por causas justificadas, comunicándolo por el mismo medio.</p>
+    <h3>10. Depósito de las bases</h3>
+    <p>Estas bases están depositadas ante el notario <span class="tbd">[nombre del notario y colegio]</span> y están disponibles en <a href="https://finishdiamante.es" target="_blank" rel="noopener">finishdiamante.es</a>.</p>
+    <p class="lm-updated">Última actualización: <span class="tbd">[fecha]</span></p>
+  </div>
+</dialog>
+<dialog class="legal-modal" id="m-privacidad" aria-labelledby="m-privacidad-t">
+  <div class="lm-head"><h2 id="m-privacidad-t">Política de privacidad</h2><button class="lm-close" type="button" aria-label="Cerrar" data-close>×</button></div>
+  <div class="lm-body">
+    <p class="lm-note">Texto base pendiente de revisión legal. Los datos entre corchetes deben completarse antes de publicar.</p>
+    <h3>1. Responsable del tratamiento</h3>
+    <p><span class="tbd">[Razón social del organizador]</span>, CIF <span class="tbd">[CIF]</span>, con domicilio en <span class="tbd">[Domicilio social]</span>. Contacto: <span class="tbd">[email de contacto]</span>. Delegado de protección de datos: <span class="tbd">[email del DPO, si existe]</span>.</p>
+    <h3>2. Qué datos tratamos</h3>
+    <ul>
+      <li><b>Participación en el sorteo</b> (formulario de Tally): nombre y apellidos, email, teléfono, <span class="tbd">[otros campos del formulario]</span> y la imagen del ticket de compra.</li>
+      <li><b>Navegación en esta web</b>, solo si aceptas las cookies de analítica: identificadores aleatorios de visita y de navegador, secciones vistas, clics, profundidad de scroll, tiempo en la página, tipo de dispositivo, web de procedencia y parámetros de campaña. No incluyen nombre, email ni dirección IP.</li>
+    </ul>
+    <h3>3. Finalidades y base jurídica</h3>
+    <table>
+      <tr><th>Finalidad</th><th>Base jurídica</th></tr>
+      <tr><td>Gestionar la participación, validar los tickets, realizar el sorteo y entregar el premio</td><td>Ejecución de las bases aceptadas al participar (art. 6.1.b RGPD)</td></tr>
+      <tr><td>Cumplir obligaciones fiscales relacionadas con el premio</td><td>Obligación legal (art. 6.1.c RGPD)</td></tr>
+      <tr><td>Medir el uso de la web para mejorarla</td><td>Consentimiento (art. 6.1.a RGPD), que puedes retirar desde la Política de cookies</td></tr>
+      <tr><td>Enviar comunicaciones comerciales, si lo autorizas expresamente</td><td>Consentimiento (art. 6.1.a RGPD)</td></tr>
+    </table>
+    <h3>4. Conservación</h3>
+    <p>Los datos de participación se conservarán durante la promoción y hasta <span class="tbd">[X meses]</span> después del sorteo, y posteriormente bloqueados durante los plazos legales de prescripción. Los datos de navegación se conservan <span class="tbd">[X meses]</span>.</p>
+    <h3>5. Destinatarios y encargados</h3>
+    <p>No cedemos tus datos a terceros salvo obligación legal. Para prestar el servicio intervienen proveedores que actúan como encargados del tratamiento: Tally (formulario de participación), Google (almacenamiento de las estadísticas de navegación y tipografías web) y <span class="tbd">[agencia gestora de la promoción]</span>. Algunos pueden tratar datos fuera del Espacio Económico Europeo, con las garantías adecuadas (cláusulas contractuales tipo o Marco de Privacidad de Datos UE-EE. UU.).</p>
+    <h3>6. Tus derechos</h3>
+    <p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad, y retirar tu consentimiento, escribiendo a <span class="tbd">[email de contacto]</span> con copia de tu documento identificativo. Si consideras que no hemos atendido tu solicitud correctamente, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>).</p>
+    <p class="lm-updated">Última actualización: <span class="tbd">[fecha]</span></p>
+  </div>
+</dialog>
+<dialog class="legal-modal" id="m-cookies" aria-labelledby="m-cookies-t">
+  <div class="lm-head"><h2 id="m-cookies-t">Política de cookies</h2><button class="lm-close" type="button" aria-label="Cerrar" data-close>×</button></div>
+  <div class="lm-body">
+    <p class="lm-note">Texto base pendiente de revisión legal. Los datos entre corchetes deben completarse antes de publicar.</p>
+    <h3>1. Qué son las cookies</h3>
+    <p>Las cookies y tecnologías similares (como el almacenamiento local del navegador) son pequeños archivos que una web guarda en tu dispositivo para funcionar o para recoger información sobre su uso.</p>
+    <h3>2. Qué utilizamos en esta web</h3>
+    <table>
+      <tr><th>Nombre</th><th>Tipo</th><th>Finalidad</th><th>Duración</th></tr>
+      <tr><td>cookieConsent</td><td>Técnica (propia)</td><td>Recordar tu elección sobre las cookies</td><td>Hasta que la borres</td></tr>
+      <tr><td>fd_sesion</td><td>Analítica (propia)</td><td>Identificador aleatorio de la visita actual</td><td>Hasta cerrar la pestaña</td></tr>
+      <tr><td>fd_visitante</td><td>Analítica (propia)</td><td>Identificador aleatorio del navegador para distinguir visitas nuevas y recurrentes</td><td>Hasta que la borres</td></tr>
+    </table>
+    <p>Las tecnologías analíticas solo se activan si pulsas «Aceptar». Si eliges «Rechazar» o «Solo necesarias», no se guarda ningún identificador analítico ni se envía información de tu navegación.</p>
+    <h3>3. Servicios de terceros</h3>
+    <ul>
+      <li><b>Google Fonts</b>: carga la tipografía de la web desde servidores de Google.</li>
+      <li><b>Google Apps Script / Google Sheets</b>: almacena las estadísticas de navegación anónimas, solo si las aceptas.</li>
+      <li><b>Tally</b>: al pulsar «¡Quiero participar!» accedes al formulario de participación, que tiene su propia política de cookies.</li>
+    </ul>
+    <h3>4. Cómo cambiar tu elección</h3>
+    <p>Puedes cambiar tu consentimiento en cualquier momento con el botón siguiente, o borrar los datos almacenados desde la configuración de tu navegador.</p>
+    <p><button class="btn btn-red btn-sm" type="button" data-cookie-settings>Cambiar mis preferencias de cookies</button></p>
+    <h3>5. Más información</h3>
+    <p>Para cualquier duda sobre el uso de cookies, escríbenos a <span class="tbd">[email de contacto]</span>. Más información sobre el tratamiento de tus datos en la <a href="#privacidad" data-modal="m-privacidad">Política de privacidad</a>.</p>
+    <p class="lm-updated">Última actualización: <span class="tbd">[fecha]</span></p>
+  </div>
+</dialog>
+
+<div class="float-cta" id="floatCta"><a class="btn btn-red js-participar" data-loc="flotante" href="#participar">¡Quiero participar!</a></div>
+
+<script>
+  // Barra superior al pasar el hero
+  const hero = document.querySelector('.hero');
+  const bar = document.getElementById('topbar');
+  new IntersectionObserver(([e]) => {
+    bar.classList.toggle('show', !e.isIntersecting);
+  }, {threshold: 0.05}).observe(hero);
+
+  /* ---------- Preloader: carga inicial y paso al formulario ---------- */
+  const Preloader = (() => {
+    const el = document.getElementById('preloader'), txt = document.getElementById('plText');
+    const t0 = performance.now(), MIN = 2300; // tiempo mínimo: se ve el logo y empieza a aparecer el diamante
+    const hide = () => el.classList.add('hide');
+    addEventListener('load', () => setTimeout(hide, Math.max(0, MIN - (performance.now() - t0))));
+    setTimeout(hide, 6000); // por si alguna imagen tarda demasiado
+    addEventListener('pageshow', e => { if (e.persisted) hide(); }); // volver atrás desde el formulario
+    return { show(msg){ txt.textContent = msg || 'Cargando'; el.classList.remove('hide'); }, hide };
+  })();
+
+  /* ---------- Configuración ----------
+     TALLY_URL: dirección del formulario de Tally (datos + ticket). Vacía → los botones bajan a «Cómo participar».
+     SHEETS_URL: URL /exec de Google Apps Script que guarda las interacciones (ver tools/google-sheets/README.md).
+     Vacía → no se envía nada. */
+  const TALLY_URL = "";
+  const SHEETS_URL = "";
+
+  // Banner de cookies (conecta aquí tu CMP / etiquetas según el consentimiento)
+  const ck = document.getElementById('cookies');
+  const store = {
+    get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+    set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+  };
+  if (!store.get('cookieConsent')) ck.classList.add('show');
+  ck.querySelectorAll('[data-consent]').forEach(b => b.addEventListener('click', () => {
+    store.set('cookieConsent', b.dataset.consent); ck.classList.remove('show');
+    Track.setConsent(b.dataset.consent);
+  }));
+  document.querySelectorAll('[data-cookie-settings]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('dialog[open]').forEach(d => d.close());
+    ck.classList.add('show');
+  }));
+
+  /* ---------- Registro de interacciones ----------
+     Solo se envía si la persona acepta las cookies de analítica. Hasta que decide, los eventos esperan en memoria;
+     si rechaza o elige «Solo necesarias», se descartan y no se envía nada. No se guarda ningún dato personal. */
+  const Track = (() => {
+    const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+    const ss = { get(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ sessionStorage.setItem(k,v); }catch(e){} } };
+    const qs = new URLSearchParams(location.search);
+    const sesion = ss.get('fd_sesion') || uid(); ss.set('fd_sesion', sesion);
+    let consent = store.get('cookieConsent'), visitante = '', recurrente = false, queue = [], timer = 0;
+    const ctx = {
+      dispositivo: matchMedia('(max-width: 767px)').matches ? 'Móvil' : (matchMedia('(max-width: 1024px)').matches ? 'Tablet' : 'Escritorio'),
+      origen: document.referrer && !document.referrer.startsWith(location.origin) ? document.referrer : 'Directo',
+      utm_source: qs.get('utm_source') || '', utm_medium: qs.get('utm_medium') || '', utm_campaign: qs.get('utm_campaign') || '',
+      pagina: (location.origin + location.pathname).slice(0, 200),
+    };
+    function ensureVisitor(){
+      if (visitante) return;
+      visitante = store.get('fd_visitante');
+      recurrente = !!visitante;
+      if (!visitante){ visitante = uid(); store.set('fd_visitante', visitante); }
+    }
+    function payload(){ return JSON.stringify({ sesion, visitante, ...ctx, eventos: queue.splice(0) }); }
+    function flush(final){
+      clearTimeout(timer);
+      if (!SHEETS_URL || consent !== 'accepted' || !queue.length) return;
+      const body = payload();
+      // text/plain evita la petición previa CORS que Apps Script no admite
+      if (final && navigator.sendBeacon && navigator.sendBeacon(SHEETS_URL, new Blob([body], {type:'text/plain;charset=utf-8'}))) return;
+      fetch(SHEETS_URL, {method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body}).catch(()=>{});
+    }
+    function track(evento, detalle = '', valor = ''){
+      if (consent && consent !== 'accepted') return;
+      queue.push({ fecha: new Date().toISOString(), evento, detalle: String(detalle).slice(0,120), valor: String(valor) });
+      if (consent === 'accepted'){ clearTimeout(timer); timer = setTimeout(flush, 4000); }
+    }
+    function setConsent(v){
+      consent = v;
+      if (v === 'accepted'){
+        ensureVisitor();
+        queue.forEach(e => { if (e.evento === 'visita') e.detalle = recurrente ? 'Recurrente' : 'Nueva'; });
+        flush();
+      } else queue.length = 0;
+    }
+    if (consent === 'accepted') ensureVisitor();
+    return { track, flush, setConsent, sesion, get recurrente(){ return recurrente; }, ctx };
+  })();
+
+  // Visita
+  Track.track('visita', store.get('cookieConsent') === 'accepted' ? (Track.recurrente ? 'Recurrente' : 'Nueva') : '');
+
+  // Secciones vistas (una vez por carga)
+  const SECCIONES = {participar:'Cómo participar', premio:'El premio', producto:'Producto', ollas:'Ollas y sartenes', faq:'Preguntas frecuentes', bases:'Footer legal'};
+  const seen = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting){ Track.track('seccion', SECCIONES[e.target.id]); seen.unobserve(e.target); }
+  }), {rootMargin: '-35% 0px -35% 0px'}); // cuenta cuando la sección cruza la franja central de la pantalla
+  Object.keys(SECCIONES).forEach(id => { const el = document.getElementById(id); if (el) seen.observe(el); });
+
+  // Profundidad de scroll (25/50/75/100 %)
+  let maxScroll = 0;
+  const marks = [25, 50, 75, 100], marksSent = new Set();
+  addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    const p = h > 0 ? Math.round(scrollY / h * 100) : 100;
+    if (p > maxScroll){
+      marks.filter(m => !marksSent.has(m) && m <= p + 1).forEach(m => { marksSent.add(m); Track.track('scroll', m + '%', m); });
+      maxScroll = Math.max(maxScroll, p);
+    }
+  }, {passive: true});
+
+  // Clics
+  document.addEventListener('click', e => {
+    const el = e.target.closest('a, button, summary');
+    if (!el) return;
+    if (el.classList.contains('js-participar')){
+      Track.track('clic_participar', el.dataset.loc || 'otro');
+      if (TALLY_URL){
+        const u = new URL(TALLY_URL);
+        const c = Track.ctx;
+        u.searchParams.set('sesion', Track.sesion);
+        u.searchParams.set('boton', el.dataset.loc || '');
+        ['utm_source','utm_medium','utm_campaign'].forEach(k => c[k] && u.searchParams.set(k, c[k]));
+        el.href = u.toString();
+        Track.flush(true);
+        Preloader.show('Abriendo el formulario');
+      }
+      return;
+    }
+    if (el.tagName === 'SUMMARY'){
+      if (!el.parentElement.open) Track.track('faq', el.textContent.trim());
+      return;
+    }
+    if (el.dataset.consent){ Track.track('cookies', el.dataset.consent); return; }
+    if (el.dataset.cookieSettings !== undefined){ Track.track('clic_enlace', 'Cambiar preferencias de cookies'); return; }
+    if (el.dataset.modal){ e.preventDefault(); Track.track('clic_enlace', el.textContent.trim()); Modal.open(el.dataset.modal); return; }
+    if (el.closest('.legal-modal')) return;
+    const href = el.getAttribute('href') || '';
+    if (href.startsWith('#') && href.length > 1 && !el.dataset.todo){ Track.track('clic_menu', el.textContent.trim()); return; }
+    if (el.tagName === 'A') Track.track('clic_enlace', el.textContent.trim() || href);
+  });
+
+  // Tiempo activo en la página: se envía al salir u ocultar la pestaña (el dashboard usa el máximo por sesión)
+  let activo = 0, desde = document.visibilityState === 'visible' ? Date.now() : 0;
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden'){
+      if (desde){ activo += Date.now() - desde; desde = 0; }
+      Track.track('tiempo', maxScroll + '%', Math.round(activo / 1000));
+      Track.flush(true);
+    } else desde = Date.now();
+  });
+
+  /* ---------- Movimiento al hacer scroll ----------
+     p = posición del elemento respecto al centro de la pantalla (-1 abajo … 0 centro … 1 arriba). */
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    const prog = el => { const r = el.getBoundingClientRect(); return clamp((innerHeight / 2 - (r.top + r.height / 2)) / innerHeight, -1.2, 1.2); };
+    const FX = [
+      ['.gem-stage', (el, p) => { el.style.rotate = (p * 22) + 'deg'; el.style.translate = `0 ${p * -50}px`; }],
+      ['.gem',       (el, p) => { el.style.rotate = `y ${p * 35}deg`; }],
+      ['.pack',      (el, p) => { el.style.rotate = (p * 7) + 'deg'; el.style.translate = `0 ${p * -60}px`; }],
+      ['.pan',       (el, p) => { el.style.rotate = (p * -28) + 'deg'; el.style.translate = `0 ${p * -40}px`; }],
+      ['.claim',     (el, p) => { el.style.translate = `${p * 18}px 0`; }],
+      ['.steps .num',(el, p) => { el.style.rotate = (p * -40) + 'deg'; }],
+      ['.prize',     (el, p) => { el.style.setProperty('--p', p.toFixed(3)); }],
+    ].flatMap(([sel, fn]) => [...document.querySelectorAll(sel)].map(el => [el, fn]));
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      FX.forEach(([el, fn]) => { const r = el.getBoundingClientRect(); if (r.bottom > -200 && r.top < innerHeight + 200) fn(el, prog(el)); });
+    };
+    const req = () => { if (!ticking){ ticking = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', req, {passive: true});
+    addEventListener('resize', req);
+    update();
+  }
+
+  /* ---------- Modales legales ---------- */
+  const Modal = (() => {
+    let opener = null;
+    const open = id => {
+      const d = document.getElementById(id);
+      if (!d) return;
+      document.querySelectorAll('dialog[open]').forEach(x => x.close());
+      opener = document.activeElement;
+      d.showModal(); d.querySelector('.lm-body').scrollTop = 0;
+      document.body.classList.add('modal-open');
+    };
+    document.querySelectorAll('.legal-modal').forEach(d => {
+      d.addEventListener('close', () => {
+        if (!document.querySelector('dialog[open]')) document.body.classList.remove('modal-open');
+        if (opener && opener.focus) opener.focus();
+      });
+      d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); }); // clic fuera o en la ×
+    });
+    // Abrir directamente con un enlace tipo landing.html#bases-legales
+    const byHash = {'#bases-legales':'m-bases','#privacidad':'m-privacidad','#cookies':'m-cookies'};
+    if (byHash[location.hash]) addEventListener('load', () => setTimeout(() => open(byHash[location.hash]), 300));
+    return { open };
+  })();
+
+  // Animación de entrada
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold: 0.15});
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (i % 4) * 80 + 'ms';
+    io.observe(el);
+  });
+</script>
+</body>
+</html>

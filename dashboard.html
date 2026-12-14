@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Informe de la landing Finish Diamond</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --page:#EEF3FA; --surface:#FFFFFF; --surface-2:#F4F7FC; --line:#DDE4F0; --grid:#E6EBF4; --axis:#C5CEE0;
+  --ink:#14264B; --ink-2:#43507A; --muted:#78829F; --nav:#14264B;
+  --bar:#0B56B3; --bar-wash:rgba(11,86,179,.12); --accent:#0B56B3; --hot:#D81E28;
+  --font:"Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme:dark;
+    --page:#0C1428; --surface:#142040; --surface-2:#1A284D; --line:#26355F; --grid:#22305A; --axis:#34457A;
+    --ink:#EEF2FB; --ink-2:#C1CAE2; --muted:#8B96B8; --nav:#08101F;
+    --bar:#4F8EEB; --bar-wash:rgba(79,142,235,.16); --accent:#7FADF2; --hot:#FF5A5F;
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Cabecera */
+.top{background:var(--nav);color:#fff;border-bottom:4px solid #D81E28}
+.top-in{max-width:1280px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.top img{height:36px;width:auto}
+.top h1{font-size:15px;font-weight:600;margin:0;letter-spacing:.02em}
+.top .upd{font-size:12px;color:rgba(255,255,255,.6)}
+.top .sp{flex:1}
+.tbtn{appearance:none;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;border-radius:99px;padding:8px 14px;font-size:12px;font-weight:600;letter-spacing:.04em;cursor:pointer}
+a.tbtn{text-decoration:none;display:inline-block}
+.tbtn:hover{background:rgba(255,255,255,.1)}
+.tbtn:focus-visible,.chip:focus-visible,select:focus-visible,input:focus-visible,.pbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+main{max-width:1280px;margin:0 auto;padding:20px 20px 60px}
+.banner{background:var(--surface);border:1px solid var(--line);border-left:4px solid #E3A008;border-radius:6px;padding:12px 16px;margin-bottom:16px;color:var(--ink-2);font-size:13px}
+.banner b{color:var(--ink)}
+
+/* Filtros */
+.filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:18px}
+.chips{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:3px}
+.chip{appearance:none;border:0;background:transparent;border-radius:99px;padding:6px 12px;font-size:12.5px;cursor:pointer;color:var(--ink-2)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--surface);font-weight:600}
+.fsel{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+select{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px}
+.count-note{margin-left:auto;font-size:12px;color:var(--muted)}
+
+/* Rejilla */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0}
+.card h2{font-size:14px;font-weight:600;margin:0 0 2px}
+.card .sub{font-size:12px;color:var(--muted);margin:0 0 14px}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+
+/* Indicadores */
+.hero .v{font-size:50px;font-weight:600;line-height:1.05;letter-spacing:-.02em;margin-top:6px}
+.tile .l,.hero .l{font-size:12px;color:var(--ink-2)}
+.tile .v{font-size:26px;font-weight:600;line-height:1.15;margin-top:6px}
+.tile .d{font-size:12px;color:var(--muted);margin-top:4px}
+.tile .v small{font-size:13px;font-weight:400;color:var(--muted)}
+.tile.hot .v{color:var(--hot)}
+
+/* Barras horizontales (un tono; valor siempre visible) */
+.bars{display:grid;gap:9px}
+.brow{display:grid;grid-template-columns:minmax(110px,200px) 1fr 100px;gap:12px;align-items:center;font-size:13px}
+.brow .lab{min-width:0;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{height:14px;position:relative}
+.track i{position:absolute;left:0;top:1px;bottom:1px;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px}
+.bars.hot .track i{background:var(--hot)}
+.brow .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+.brow .num small{color:var(--muted)}
+.brow:hover .track i{filter:brightness(1.08)}
+.empty{color:var(--muted);font-size:13px;padding:10px 0}
+
+/* Embudo */
+.funnel{display:grid;gap:10px}
+.fstep{display:grid;grid-template-columns:minmax(120px,190px) 1fr 96px;gap:12px;align-items:center;font-size:13px}
+.fstep .track{height:26px}
+.fstep .track i{top:0;bottom:0;border-radius:0 6px 6px 0}
+.fstep:last-child .track i{background:var(--hot)}
+.fstep .num{text-align:right;font-variant-numeric:tabular-nums}
+.fstep .num small{display:block;color:var(--muted);font-size:11.5px}
+
+/* Gráfico por días */
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--ink-2);margin:-6px 0 10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;background:var(--bar)}
+.legend i.hot{background:var(--hot);border-radius:50%}
+.tip{position:fixed;z-index:20;pointer-events:none;background:var(--ink);color:var(--surface);border-radius:6px;padding:7px 10px;font-size:12px;line-height:1.35;box-shadow:0 8px 20px -8px rgba(0,0,0,.4);opacity:0;transition:opacity .12s}
+.tip b{font-weight:600}
+
+/* Tabla */
+.tbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.tbar input{flex:1;min-width:200px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px}
+.pbtn{appearance:none;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 12px;font-size:12.5px;cursor:pointer}
+.pbtn:disabled{opacity:.4;cursor:default}
+.twrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap}
+th{position:sticky;top:0;background:var(--surface-2);text-align:left;font-weight:600;color:var(--ink-2);padding:9px 12px;border-bottom:1px solid var(--line)}
+td{padding:8px 12px;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;border-radius:99px;padding:2px 9px;font-size:11.5px;font-weight:600;background:var(--bar-wash);color:var(--ink)}
+.pill.hot{background:var(--hot);color:#fff}
+.pager{display:flex;align-items:center;gap:10px;justify-content:flex-end;margin-top:10px;font-size:12px;color:var(--muted)}
+
+/* Acceso */
+.login{max-width:420px;margin:80px auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:28px}
+.login h2{margin:0 0 6px;font-size:18px}
+.login p{color:var(--ink-2);font-size:13px;margin:0 0 16px}
+.login input{width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:12px}
+.login button{width:100%;appearance:none;border:0;background:var(--ink);color:var(--surface);border-radius:8px;padding:11px;font-weight:600;cursor:pointer}
+.login .err{color:#C62828;font-size:12.5px;min-height:1.2em;margin-top:8px}
+.loading{text-align:center;color:var(--muted);padding:80px 0}
+
+@media (max-width:1000px){.c3{grid-column:span 6}.c4,.c5,.c6,.c7,.c8{grid-column:span 12}}
+@media (max-width:560px){.c3{grid-column:span 12}.hero .v{font-size:42px}.brow,.fstep{grid-template-columns:minmax(90px,130px) 1fr 74px}main{padding:16px 12px 40px}.count-note{margin-left:0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <img src="assets/finish-logo.png" alt="Finish" width="500" height="335">
+  <h1>Informe de la landing · Sorteo Diamante</h1>
+  <span class="upd" id="upd"></span>
+  <span class="sp"></span>
+  <a class="tbtn" id="btnSheet" href="#" target="_blank" rel="noopener" hidden>Abrir Google Sheet</a>
+  <button class="tbtn" id="btnRefresh" type="button" hidden>Actualizar</button>
+  <button class="tbtn" id="btnCsv" type="button" hidden>Descargar CSV</button>
+  <button class="tbtn" id="btnOut" type="button" hidden>Salir</button>
+</div></header>
+
+<main id="main"><p class="loading">Cargando…</p></main>
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+
+<script>
+/* ---------- Configuración ----------
+   DATA_URL: la misma URL /exec de Google Apps Script que usa la landing (SHEETS_URL en index.html).
+   SHEET_URL: enlace a la hoja de cálculo (opcional, para el botón «Abrir Google Sheet»).
+   DATA_URL vacía o ?demo en la dirección → se muestran datos de ejemplo. */
+const DATA_URL = "";
+const SHEET_URL = "";
+
+const KEY_STORE = "finish_diamond_dashboard_clave";
+const SECCIONES = ["Cómo participar","El premio","Producto","Ollas y sartenes","Preguntas frecuentes","Footer legal"];
+const BOTONES = { bajo_kv:"Bajo el KV", barra_fija:"Barra fija superior", menu_hero:"Menú del header", kv_movil:"Botón del KV (móvil)",
+  flotante:"Botón flotante", flotante_movil:"Botón flotante", como_participar:"Sección Cómo participar", producto:"Sección Producto", otro:"Otro" };
+
+const main = document.getElementById("main"), tip = document.getElementById("tip");
+const $ = (s, el=document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nf = new Intl.NumberFormat("es-ES");
+const pct = (a, b) => b ? Math.round(a/b*100) : 0;
+const store = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }, del(k){ try{ localStorage.removeItem(k); }catch(e){} } };
+
+let SESS = [], DEMO = false, state = { period:"30", device:"", source:"", q:"", page:0 };
+
+/* ---------- Datos: eventos → sesiones ---------- */
+function refHost(v){ v = String(v||""); if(!v || v === "Directo") return "Directo"; try{ return new URL(v).hostname.replace(/^www\./,""); }catch(e){ return v; } }
+
+function toSessions(events){
+  const m = new Map();
+  events.forEach(e => {
+    if(isNaN(e.fecha)) return;
+    let s = m.get(e.sesion);
+    if(!s){
+      s = { id:e.sesion, visitante:e.visitante, inicio:e.fecha, fin:e.fecha, dispositivo:e.dispositivo, origen:e.utm_source || refHost(e.origen),
+            medio:e.utm_medium, campana:e.utm_campaign, recurrente:false, secciones:new Set(), scroll:0, tiempo:0,
+            clics:[], faqs:[], menu:[], enlaces:[], socio:0, eventos:0 };
+      m.set(e.sesion, s);
+    }
+    s.eventos++;
+    if(e.fecha < s.inicio) s.inicio = e.fecha;
+    if(e.fecha > s.fin) s.fin = e.fecha;
+    switch(e.evento){
+      case "visita": if(e.detalle === "Recurrente") s.recurrente = true; break;
+      case "seccion": s.secciones.add(e.detalle); break;
+      case "scroll": s.scroll = Math.max(s.scroll, +e.valor || 0); break;
+      case "tiempo": s.tiempo = Math.max(s.tiempo, +e.valor || 0); s.scroll = Math.max(s.scroll, parseInt(e.detalle) || 0); break;
+      case "clic_participar": s.clics.push(e.detalle || "otro"); break;
+      case "faq": s.faqs.push(e.detalle); break;
+      case "clic_menu": s.menu.push(e.detalle); break;
+      case "clic_enlace": s.enlaces.push(e.detalle); break;
+      case "clic_hazte_socio": s.socio++; break;
+    }
+  });
+  // Si no llegó el evento «tiempo» (cierre brusco), se estima con la diferencia entre el primer y el último evento
+  m.forEach(s => { if(!s.tiempo) s.tiempo = Math.round((s.fin - s.inicio) / 1000); });
+  return [...m.values()];
+}
+
+function normalize(columnas, filas){
+  const ix = n => columnas.indexOf(n);
+  const g = (r, n) => String(r[ix(n)] ?? "");
+  return filas.map(r => ({ fecha:new Date(r[ix("Fecha")]), sesion:g(r,"Sesión"), visitante:g(r,"Visitante"), evento:g(r,"Evento"),
+    detalle:g(r,"Detalle"), valor:g(r,"Valor"), dispositivo:g(r,"Dispositivo"), origen:g(r,"Origen"),
+    utm_source:g(r,"utm_source"), utm_medium:g(r,"utm_medium"), utm_campaign:g(r,"utm_campaign") }));
+}
+
+async function loadRemote(clave){
+  const res = await fetch(DATA_URL, { method:"POST", body: JSON.stringify({ accion:"leer", clave }) }); // text/plain: sin petición previa CORS
+  const d = await res.json();
+  if(!d.ok) throw new Error(d.error || "Error al leer los datos");
+  return { sessions: toSessions(normalize(d.columnas, d.filas)), actualizado: new Date(d.actualizado) };
+}
+
+function demoData(){
+  let seed = 11; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+  const pick = (arr, w) => { let t = rnd()*w.reduce((a,b)=>a+b,0); for(let i=0;i<arr.length;i++){ if((t-=w[i])<0) return arr[i]; } return arr.at(-1); };
+  const FAQ = ["¿Quién puede participar?","¿Cómo participo?","¿Cuántas veces puedo participar?","¿Vale la compra online?","¿Cuándo es el sorteo y cómo sabré si he ganado?"];
+  const LEG = ["Bases legales del sorteo","Política de privacidad","Política de cookies","finishdiamante.es","Aviso legal"];
+  const ev = [], now = new Date(), visitors = [];
+  for(let d=34; d>=0; d--){
+    const n = Math.round(30 + 40*Math.sin(d/6)**2 + rnd()*25 + (d<8 ? 35 : 0));
+    for(let k=0;k<n;k++){
+      const t0 = new Date(now); t0.setDate(t0.getDate()-d); t0.setHours(8+Math.floor(rnd()*15), Math.floor(rnd()*60), Math.floor(rnd()*60));
+      if(t0 > now) continue;
+      const rec = visitors.length && rnd() < .18;
+      const vis = rec ? visitors[Math.floor(rnd()*visitors.length)] : Math.random().toString(16).slice(2,10);
+      if(!rec) visitors.push(vis);
+      const dev = pick(["Móvil","Escritorio","Tablet"],[7,2.6,.5]);
+      const src = pick(["instagram","Directo","facebook","google.com","carrefour.es","tiktok"],[5,3,2.5,2,2,1.5]);
+      const base = { sesion: Math.random().toString(16).slice(2)+"-demo", visitante:vis, dispositivo:dev, origen: src==="Directo"?"Directo":"https://"+src+"/",
+        utm_source: ["instagram","facebook","tiktok"].includes(src) ? src : "", utm_medium: ["instagram","facebook","tiktok"].includes(src) ? "paid_social" : "",
+        utm_campaign: ["instagram","facebook","tiktok"].includes(src) ? pick(["diamante_lanzamiento","diamante_retargeting"],[3,1]) : "" };
+      let t = +t0; const push = (evento, detalle="", valor="") => { t += 1500 + rnd()*9000; ev.push({ ...base, fecha:new Date(t), evento, detalle, valor:String(valor) }); };
+      push("visita", rec ? "Recurrente" : "Nueva");
+      const depth = rnd()**(dev==="Móvil"?.8:1.1);
+      let scroll = 0;
+      [25,50,75,100].forEach((m,i) => { if(depth > i*.22+.08){ push("scroll", m+"%", m); scroll = m; } });
+      const order = ["Cómo participar","El premio","Producto","Ollas y sartenes","Preguntas frecuentes","Footer legal"];
+      order.forEach((sct,i) => { if(depth > i*.13+.05) push("seccion", sct); });
+      if(rnd() < .12) push("clic_menu", pick(["Cómo participar","El premio","Finish Diamond","Preguntas"],[4,2,2,2]));
+      if(depth > .7 && rnd() < .35){ push("faq", pick(FAQ,[3,5,2,2,3])); if(rnd()<.3) push("faq", pick(FAQ,[1,1,2,3,2])); }
+      if(depth > .85 && rnd() < .25) push("clic_enlace", pick(LEG,[5,2,1,3,1]));
+      const pClic = (dev==="Móvil"?.2:.14) + (rec?.15:0) + (base.utm_campaign==="diamante_retargeting"?.12:0);
+      if(rnd() < pClic){
+        const loc = dev==="Escritorio" ? "flotante"
+                                       : "flotante";
+        push("clic_participar", loc);
+      }
+      push("tiempo", scroll+"%", Math.round(10 + depth*150 + rnd()*40));
+    }
+  }
+  return toSessions(ev);
+}
+
+/* ---------- Filtros ---------- */
+function filtered(){
+  const now = new Date(), start = new Date(now);
+  if(state.period === "hoy") start.setHours(0,0,0,0);
+  else if(state.period !== "todo"){ start.setDate(start.getDate() - (+state.period - 1)); start.setHours(0,0,0,0); }
+  return SESS.filter(s => (state.period === "todo" || s.inicio >= start)
+    && (!state.device || s.dispositivo === state.device) && (!state.source || s.origen === state.source));
+}
+const countBy = (rows, fn) => { const m = new Map(); rows.forEach(r => { [].concat(fn(r)).forEach(k => { if(k) m.set(k, (m.get(k)||0)+1); }); }); return [...m].sort((a,b)=>b[1]-a[1]); };
+const dayKey = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const fmtDay = d => d.toLocaleDateString("es-ES",{day:"numeric",month:"short"});
+const fmtDT = d => d.toLocaleString("es-ES",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+const fmtDur = s => { s = Math.round(s); return s < 60 ? `${s} s` : `${Math.floor(s/60)} min ${String(s%60).padStart(2,"0")} s`; };
+const median = a => { if(!a.length) return 0; const b = [...a].sort((x,y)=>x-y), h = b.length >> 1; return b.length % 2 ? b[h] : (b[h-1]+b[h])/2; };
+
+/* ---------- Render ---------- */
+// items: [etiqueta, valor]; base: total para el %; unit: palabra del tooltip
+function barList(items, base, opts={}){
+  if(!items.length) return '<p class="empty">Sin datos en este periodo.</p>';
+  const max = Math.max(...items.map(x=>x[1]), 1);
+  const unit = opts.unit || "visitas";
+  return `<div class="bars ${opts.hot?"hot":""}">${items.map(([k,v]) => {
+    const lab = opts.label ? opts.label(k) : k;
+    return `<div class="brow" data-tip="<b>${esc(lab)}</b><br>${nf.format(v)} ${unit}${base?` · ${pct(v,base)} %`:""}">
+    <span class="lab" title="${esc(lab)}">${esc(lab)}</span>
+    <span class="track"><i style="width:${(opts.scale100 ? v/base : v/max)*100}%"></i></span>
+    <span class="num">${nf.format(v)}${base?` <small>${pct(v,base)}%</small>`:""}</span></div>`; }).join("")}</div>`;
+}
+
+function funnel(rows){
+  const total = rows.length;
+  if(!total) return '<p class="empty">Sin datos en este periodo.</p>';
+  const steps = [
+    ["Visita la landing", total],
+    ["Ve «Cómo participar»", rows.filter(s=>s.secciones.has("Cómo participar")).length],
+    ["Ve el producto", rows.filter(s=>s.secciones.has("Producto")).length],
+    ["Clic en Participar", rows.filter(s=>s.clics.length).length],
+  ];
+  return `<div class="funnel">${steps.map(([l,v],i) => `<div class="fstep" data-tip="<b>${l}</b><br>${nf.format(v)} visitas · ${pct(v,total)} % del total${i?` · ${pct(v,steps[i-1][1])} % del paso anterior`:""}">
+    <span>${l}</span><span class="track"><i style="width:${v/total*100}%"></i></span>
+    <span class="num">${nf.format(v)}<small>${pct(v,total)} %</small></span></div>`).join("")}</div>`;
+}
+
+function dayChart(rows){
+  if(!rows.length) return '<p class="empty">Sin datos en este periodo.</p>';
+  const first = new Date(Math.min(...rows.map(r=>r.inicio))); first.setHours(0,0,0,0);
+  const last = new Date(); last.setHours(0,0,0,0);
+  const days = []; for(let d=new Date(first); d<=last; d.setDate(d.getDate()+1)) days.push(new Date(d));
+  const vis = new Map(countBy(rows, r=>dayKey(r.inicio)));
+  const clk = new Map(countBy(rows.filter(r=>r.clics.length), r=>dayKey(r.inicio)));
+  const vals = days.map(d => vis.get(dayKey(d))||0), cv = days.map(d => clk.get(dayKey(d))||0);
+  const W = Math.max(320, ($("#dayc")?.clientWidth || 700)), H = 240, L = 36, B = 26, T = 12;
+  const max = Math.max(1, ...vals), step = niceStep(max), top = Math.ceil(max/step)*step;
+  const slot = (W-L)/days.length, bw = Math.min(24, Math.max(2, slot - 2));
+  const y = v => T + (H-T-B) * (1 - v/top);
+  const ticks = []; for(let v=0; v<=top; v+=step) ticks.push(v);
+  const every = Math.ceil(days.length / Math.max(2, Math.floor((W-L)/70)));
+  const cx = i => L + i*slot + slot/2;
+  const bars = vals.map((v,i) => {
+    const x = L + i*slot + (slot-bw)/2, h = (H-T-B) - (y(v)-T), r = Math.min(4, bw/2, h);
+    const path = v ? `M${x} ${H-B} V${y(v)+r} q0 -${r} ${r} -${r} H${x+bw-r} q${r} 0 ${r} ${r} V${H-B} Z` : "";
+    return `<g data-tip="<b>${fmtDay(days[i])}</b><br>${nf.format(v)} visitas<br>${nf.format(cv[i])} con clic en Participar (${pct(cv[i],v)} %)"><rect x="${L+i*slot}" y="${T}" width="${slot}" height="${H-T-B}" fill="transparent"/>${path?`<path d="${path}" fill="var(--bar)" opacity=".85"/>`:""}</g>`;
+  }).join("");
+  const line = cv.map((v,i)=>`${i?"L":"M"}${cx(i)} ${y(v)}`).join(" ");
+  const peak = vals.indexOf(max);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Visitas y clics en Participar por día">
+    ${ticks.map(v=>`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--muted)">${v}</text>`).join("")}
+    <line x1="${L}" x2="${W}" y1="${H-B}" y2="${H-B}" stroke="var(--axis)"/>
+    ${bars}
+    <path d="${line}" fill="none" stroke="var(--hot)" stroke-width="2.2" stroke-linejoin="round" pointer-events="none"/>
+    ${cv.map((v,i)=>`<circle cx="${cx(i)}" cy="${y(v)}" r="${Math.min(3.5, slot/3)}" fill="var(--hot)" pointer-events="none"/>`).join("")}
+    ${days.map((d,i)=> i%every===0 ? `<text x="${cx(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--muted)">${fmtDay(d)}</text>` : "").join("")}
+    ${max>0?`<text x="${cx(peak)}" y="${y(max)-6}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">${max}</text>`:""}
+  </svg>`;
+}
+function niceStep(max){ const raw = max/4, p = Math.pow(10, Math.floor(Math.log10(raw||1))); return [1,2,5,10].map(m=>m*p).find(s=>s>=raw) || p*10; }
+
+function render(){
+  const rows = filtered(), total = rows.length;
+  const conClic = rows.filter(s=>s.clics.length).length, clicsTot = rows.reduce((a,s)=>a+s.clics.length,0);
+  const visitantes = new Set(rows.map(s=>s.visitante)).size, rec = rows.filter(s=>s.recurrente).length;
+  const tMed = median(rows.map(s=>s.tiempo)), sMed = Math.round(rows.reduce((a,s)=>a+s.scroll,0)/(total||1));
+  const today = new Date(); today.setHours(0,0,0,0);
+  const hoy = SESS.filter(s=>s.inicio>=today).length;
+  const sources = countBy(SESS, s=>s.origen).map(x=>x[0]);
+  if(state.source && !sources.includes(state.source)) state.source = "";
+  const periods = [["hoy","Hoy"],["7","7 días"],["30","30 días"],["todo","Todo"]];
+  const ctrBy = key => countBy(rows, key).slice(0,8).map(([k,v]) => [k, rows.filter(s=>key(s)===k && s.clics.length).length, v]);
+
+  main.innerHTML = `
+    ${DEMO ? `<div class="banner"><b>Datos de ejemplo.</b> ${DATA_URL ? "Estás viendo el modo demostración (?demo)." : "Aún no está conectado a la hoja de Google: añade la URL /exec en <code>DATA_URL</code> (ver tools/google-sheets/README.md)."}</div>` : ""}
+    <div class="filters" role="group" aria-label="Filtros">
+      <div class="chips" role="group" aria-label="Periodo">${periods.map(([k,l])=>`<button class="chip" type="button" data-period="${k}" aria-pressed="${state.period===k}">${l}</button>`).join("")}</div>
+      <label class="fsel">Dispositivo <select id="fDev"><option value="">Todos</option>${["Móvil","Tablet","Escritorio"].map(d=>`<option ${state.device===d?"selected":""}>${d}</option>`).join("")}</select></label>
+      <label class="fsel">Origen <select id="fSrc"><option value="">Todos</option>${sources.map(s=>`<option ${state.source===s?"selected":""}>${esc(s)}</option>`).join("")}</select></label>
+      <span class="count-note">${nf.format(total)} de ${nf.format(SESS.length)} visitas · ${periodLabel()}</span>
+    </div>
+    <div class="grid">
+      <section class="card c3 hero"><div class="l">Visitas</div><div class="v">${nf.format(total)}</div><div class="tile"><div class="d">${nf.format(visitantes)} visitantes únicos · hoy ${nf.format(hoy)}</div></div></section>
+      <section class="card c3 tile hot"><div class="l">Clics en «Participar»</div><div class="v">${nf.format(conClic)} <small>visitas</small></div><div class="d">${nf.format(clicsTot)} clics en total · van al formulario de Tally</div></section>
+      <section class="card c3 tile hot"><div class="l">Tasa de clic</div><div class="v">${pct(conClic,total)} %</div><div class="d">Visitas que pulsan algún botón de participar</div></section>
+      <section class="card c3 tile"><div class="l">Tiempo en la página</div><div class="v">${fmtDur(tMed)}</div><div class="d">Mediana · scroll medio ${sMed} % · ${pct(rec,total)} % recurrentes</div></section>
+
+      <section class="card c5"><h2>Embudo</h2><p class="sub">De la visita al clic en Participar</p>${funnel(rows)}</section>
+      <section class="card c7"><h2>Visitas por día</h2><p class="sub">Visitas y, en rojo, visitas con clic en Participar</p>
+        <div class="legend"><span><i></i>Visitas</span><span><i class="hot"></i>Con clic en Participar</span></div>
+        <div class="chart" id="dayc">${dayChart(rows)}</div></section>
+
+      <section class="card c6"><h2>Clics en Participar por botón</h2><p class="sub">Qué botón se pulsa (total de clics)</p>${barList(countBy(rows, s=>s.clics), clicsTot, {hot:true, unit:"clics", label:k=>BOTONES[k]||k})}</section>
+      <section class="card c6"><h2>Secciones vistas</h2><p class="sub">% de visitas que llegan a ver cada sección</p>${barList(SECCIONES.map(n=>[n, rows.filter(s=>s.secciones.has(n)).length]), total, {scale100:true})}</section>
+
+      <section class="card c4"><h2>Profundidad de scroll</h2><p class="sub">% de visitas que bajan al menos hasta…</p>${barList([25,50,75,100].map(m=>[m+" % de la página", rows.filter(s=>s.scroll>=m).length]), total, {scale100:true})}</section>
+      <section class="card c4"><h2>Preguntas frecuentes</h2><p class="sub">Preguntas que se abren</p>${barList(countBy(rows, s=>s.faqs), 0, {unit:"aperturas"})}</section>
+      <section class="card c4"><h2>Otros clics</h2><p class="sub">Menú y enlaces legales</p>${barList([
+          ...countBy(rows, s=>s.enlaces),
+          ...countBy(rows, s=>s.menu).map(([k,v])=>["Menú · "+k, v])].filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,10), 0, {unit:"clics"})}</section>
+
+      <section class="card c4"><h2>Dispositivo</h2><p class="sub">Visitas · tasa de clic en Participar</p>${ctrList(ctrBy(s=>s.dispositivo))}</section>
+      <section class="card c4"><h2>Origen</h2><p class="sub">utm_source o web de procedencia · tasa de clic</p>${ctrList(ctrBy(s=>s.origen))}</section>
+      <section class="card c4"><h2>Campaña</h2><p class="sub">utm_campaign · tasa de clic</p>${ctrList(ctrBy(s=>s.campana||"Sin campaña"))}</section>
+
+      <section class="card c12"><h2>Visitas</h2><p class="sub">Cada visita, de la más reciente a la más antigua</p>
+        <div class="tbar"><input id="fq" type="search" placeholder="Buscar por origen, campaña, botón, dispositivo, ID…" value="${esc(state.q)}" aria-label="Buscar en visitas"></div>
+        <div id="tbl"></div></section>
+    </div>`;
+
+  main.querySelectorAll("[data-period]").forEach(b => b.onclick = () => { state.period = b.dataset.period; state.page = 0; render(); });
+  $("#fDev").onchange = e => { state.device = e.target.value; state.page = 0; render(); };
+  $("#fSrc").onchange = e => { state.source = e.target.value; state.page = 0; render(); };
+  $("#fq").oninput = e => { state.q = e.target.value; state.page = 0; renderTable(); };
+  renderTable();
+}
+// [etiqueta, visitas con clic, visitas]: barra = visitas, texto = tasa de clic
+function ctrList(items){
+  if(!items.length) return '<p class="empty">Sin datos en este periodo.</p>';
+  const max = Math.max(...items.map(x=>x[2]));
+  return `<div class="bars">${items.map(([k,c,v]) => `<div class="brow" data-tip="<b>${esc(k)}</b><br>${nf.format(v)} visitas<br>${nf.format(c)} con clic en Participar (${pct(c,v)} %)">
+    <span class="lab" title="${esc(k)}">${esc(k)}</span><span class="track"><i style="width:${v/max*100}%"></i></span>
+    <span class="num">${nf.format(v)} <small>${pct(c,v)}% clic</small></span></div>`).join("")}</div>`;
+}
+function periodLabel(){ return ({hoy:"Hoy", "7":"Últimos 7 días", "30":"Últimos 30 días", todo:"Desde el inicio"})[state.period]; }
+
+const PAGE = 25;
+function tableRows(){
+  const q = state.q.trim().toLowerCase();
+  return filtered().sort((a,b)=>b.inicio-a.inicio).filter(s => !q || [s.id,s.origen,s.campana,s.dispositivo,...s.clics.map(c=>BOTONES[c]||c),...s.faqs].join(" ").toLowerCase().includes(q));
+}
+function renderTable(){
+  const rows = tableRows(), pages = Math.max(1, Math.ceil(rows.length/PAGE));
+  state.page = Math.min(state.page, pages-1);
+  const slice = rows.slice(state.page*PAGE, state.page*PAGE+PAGE);
+  $("#tbl").innerHTML = rows.length ? `<div class="twrap"><table>
+    <thead><tr><th>Inicio</th><th>Visita</th><th>Dispositivo</th><th>Origen</th><th>Campaña</th><th>Secciones</th><th>Scroll</th><th>Tiempo</th><th>FAQ</th><th>Participar</th></tr></thead>
+    <tbody>${slice.map(s=>`<tr><td>${fmtDT(s.inicio)}</td><td title="${esc(s.id)}">${esc(s.id.slice(0,8))}${s.recurrente?' <span class="pill">recurrente</span>':""}</td>
+      <td>${esc(s.dispositivo)}</td><td>${esc(s.origen)}</td><td>${esc(s.campana||"—")}</td>
+      <td title="${esc([...s.secciones].join(", "))}">${s.secciones.size}/${SECCIONES.length}</td><td>${s.scroll} %</td><td>${fmtDur(s.tiempo)}</td><td>${s.faqs.length||"—"}</td>
+      <td>${s.clics.length ? `<span class="pill hot" title="${esc(s.clics.map(c=>BOTONES[c]||c).join(", "))}">${esc(BOTONES[s.clics[0]]||s.clics[0])}${s.clics.length>1?` +${s.clics.length-1}`:""}</span>` : "—"}</td></tr>`).join("")}</tbody></table></div>
+    <div class="pager"><span>${nf.format(state.page*PAGE+1)}–${nf.format(state.page*PAGE+slice.length)} de ${nf.format(rows.length)}</span>
+      <button class="pbtn" id="pPrev" type="button" ${state.page?"":"disabled"}>Anterior</button><button class="pbtn" id="pNext" type="button" ${state.page<pages-1?"":"disabled"}>Siguiente</button></div>`
+    : '<p class="empty">No hay visitas que coincidan.</p>';
+  const p = $("#pPrev"), n = $("#pNext");
+  if(p) p.onclick = () => { state.page--; renderTable(); };
+  if(n) n.onclick = () => { state.page++; renderTable(); };
+}
+
+/* Tooltip al pasar por cualquier barra (data-tip) */
+document.addEventListener("pointerover", e => { const t = e.target.closest("[data-tip]"); if(!t){ tip.style.opacity = 0; return; } tip.innerHTML = t.dataset.tip; tip.style.opacity = 1; });
+document.addEventListener("pointermove", e => { if(tip.style.opacity !== "1") return; const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8); tip.style.left = x + "px"; tip.style.top = (e.clientY - tip.offsetHeight - 12) + "px"; });
+document.addEventListener("pointerleave", () => tip.style.opacity = 0);
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { const c = $("#dayc"); if(c) c.innerHTML = dayChart(filtered()); }, 150); });
+
+/* CSV de las visitas filtradas (separador ; para Excel en español) */
+function downloadCsv(){
+  const head = ["Inicio","Visita","Visitante","Recurrente","Dispositivo","Origen","utm_medium","utm_campaign","Secciones vistas","Scroll %","Tiempo (s)","FAQ abiertas","Clics Participar","Botones","Otros clics"];
+  const q = v => `"${String(v??"").replace(/"/g,'""')}"`;
+  const lines = [head.map(q).join(";"), ...tableRows().map(s=>[fmtDT(s.inicio),s.id,s.visitante,s.recurrente?"Sí":"No",s.dispositivo,s.origen,s.medio,s.campana,
+    [...s.secciones].join(" | "),s.scroll,s.tiempo,s.faqs.join(" | "),s.clics.length,s.clics.map(c=>BOTONES[c]||c).join(" | "),[...s.menu,...s.enlaces].join(" | ")].map(q).join(";"))];
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["﻿"+lines.join("\r\n")], {type:"text/csv;charset=utf-8"}));
+  a.download = `landing-finish-diamond-${dayKey(new Date())}.csv`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+}
+
+/* ---------- Acceso ---------- */
+function showLogin(msg=""){
+  ["btnRefresh","btnCsv","btnOut"].forEach(id => document.getElementById(id).hidden = true);
+  main.innerHTML = `<form class="login" id="login"><h2>Acceso al informe</h2><p>Introduce la clave del dashboard (la definida en el script de Google como <code>CLAVE_DASHBOARD</code>).</p>
+    <label class="sr" for="clave">Clave</label><input id="clave" type="password" autocomplete="current-password" placeholder="Clave" required>
+    <button type="submit">Entrar</button><div class="err" role="alert">${esc(msg)}</div></form>`;
+  $("#login").onsubmit = e => { e.preventDefault(); start($("#clave").value.trim()); };
+  $("#clave").focus();
+}
+async function start(clave){
+  const demo = !DATA_URL || new URLSearchParams(location.search).has("demo");
+  try{
+    if(demo){ SESS = demoData(); DEMO = true; document.getElementById("upd").textContent = "Datos de ejemplo"; }
+    else{
+      if(!clave) return showLogin();
+      main.innerHTML = '<p class="loading">Cargando datos…</p>';
+      const d = await loadRemote(clave); SESS = d.sessions; DEMO = false; store.set(KEY_STORE, clave);
+      document.getElementById("upd").textContent = "Actualizado " + fmtDT(d.actualizado);
+    }
+    document.getElementById("btnRefresh").hidden = demo; document.getElementById("btnOut").hidden = demo;
+    document.getElementById("btnCsv").hidden = false;
+    render();
+  }catch(err){
+    store.del(KEY_STORE);
+    showLogin(err.message === "Clave incorrecta" ? "La clave no es correcta." : "No se han podido cargar los datos. Revisa la conexión o la URL del script.");
+  }
+}
+if(SHEET_URL){ const b = document.getElementById("btnSheet"); b.href = SHEET_URL; b.hidden = false; }
+document.getElementById("btnRefresh").onclick = () => start(store.get(KEY_STORE));
+document.getElementById("btnCsv").onclick = downloadCsv;
+document.getElementById("btnOut").onclick = () => { store.del(KEY_STORE); showLogin(); };
+start(store.get(KEY_STORE));
+</script>
+</body>
+</html>
