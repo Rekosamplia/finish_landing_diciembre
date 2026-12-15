@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gana un diamante con Finish Diamond · El Club Carrefour</title>
+<title>Gana un diamante al mes con Finish Diamond</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="description" content="Por ser socio de El Club Carrefour, compra 1 pack de Finish Diamond, sube tu ticket y entra en el sorteo de un diamante.">
+<meta name="description" content="Compra 1 pack de Finish Diamond, rellena tus datos, sube tu ticket y entra en el sorteo de un diamante cada mes durante 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
@@ -21,6 +21,8 @@
     --gold-1:#8a6a2a;
     --gold-2:#e9cf8a;
     --gold-3:#fff3cf;
+    --gold-grad:linear-gradient(100deg,#8a6a2a 0%,#e9cf8a 22%,#fff3cf 50%,#e9cf8a 75%,#8a6a2a 100%);
+    --gold-line:linear-gradient(90deg,rgba(233,207,138,0),#e9cf8a 20%,#fff3cf 50%,#e9cf8a 80%,rgba(233,207,138,0));
     --white:#ffffff;
     --radius:999px;
   }
@@ -67,7 +69,7 @@
   .topbar{
     position:fixed;inset:0 0 auto 0;z-index:50;
     background:rgba(20,38,75,.92);backdrop-filter:blur(8px);
-    border-bottom:3px solid var(--red);
+    border-bottom:2px solid transparent;border-image:var(--gold-grad) 1;
     transform:translateY(-110%);transition:transform .35s ease;
   }
   .topbar.show{transform:none}
@@ -87,10 +89,11 @@
     transition:transform .15s ease, box-shadow .15s ease, background .15s;
   }
   .btn-red{
-    background:var(--red);color:#fff;
-    box-shadow:0 0 0 3px #fff inset, 0 8px 24px rgba(0,0,0,.35);
+    color:#fff;border:3px solid transparent;
+    background:linear-gradient(180deg,#e52a34,#c3141f) padding-box,var(--gold-grad) border-box;
+    box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 0 1px rgba(255,243,207,.25);
   }
-  .btn-red:hover{transform:translateY(-2px);box-shadow:0 0 0 3px #fff inset,0 12px 28px rgba(0,0,0,.4)}
+  .btn-red:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.4),0 0 24px rgba(233,207,138,.45)}
   .btn-ghost{background:transparent;color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.7) inset}
   .btn-ghost:hover{background:rgba(255,255,255,.1)}
   .btn-sm{font-size:14px;padding:.75em 1.3em}
@@ -98,7 +101,7 @@
   /* ---------- Hero ---------- */
   .hero{
     position:relative;background:#0b4fa6 url(assets/kv-vertical.jpg) center top/cover no-repeat;
-    aspect-ratio:1043/1800;width:100%;
+    aspect-ratio:1080/1818;width:100%;
   }
   .hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .hero-nav{position:absolute;inset:0 0 auto 0;display:none}
@@ -106,7 +109,7 @@
   .hero-nav a:not(.btn){text-decoration:none;font-weight:700;font-size:15px;text-shadow:0 2px 8px rgba(0,0,0,.45);opacity:.92}
   .hero-nav a:not(.btn):hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
   @media (min-width:861px){
-    .hero{background-image:url(assets/kv-horizontal.jpg);aspect-ratio:2400/1119;background-size:cover}
+    .hero{background-image:url(assets/kv-horizontal.jpg);aspect-ratio:2400/1250;background-size:cover}
     .hero-nav{display:block}
   }
 
@@ -125,6 +128,14 @@
     background:linear-gradient(100deg,var(--gold-1) 0%,var(--gold-2) 22%,var(--gold-3) 50%,var(--gold-2) 75%,var(--gold-1) 100%);
     clip-path:polygon(4% 0,100% 0,96% 100%,0 100%);
   }
+  .gold-text{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 10px rgba(0,0,0,.25))}
+  .eyebrow.gold{background:var(--gold-grad);color:var(--navy-deep)}
+  /* Ornamento dorado: línea – diamante – línea */
+  .gold-rule{display:block;position:relative;width:180px;height:14px;margin:18px auto 0;
+    background:var(--gold-line) center/100% 2px no-repeat}
+  .gold-rule::before{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;translate:-50% -50%;rotate:45deg;
+    background:var(--gold-grad);box-shadow:0 0 12px rgba(255,236,180,.8)}
+  .gold-rule.left{margin-left:0}
   h2{
     font-weight:900;text-transform:uppercase;line-height:1.05;
     font-size:clamp(30px,4.6vw,56px);letter-spacing:.01em;
@@ -138,20 +149,21 @@
   .steps-sec{background:var(--navy);border-top:6px solid var(--red);text-align:center}
   @media (min-width:861px){.steps-sec{border-top:0}} /* en escritorio la línea roja ya viene en el KV */
   .steps-sec h2{margin-bottom:12px}
-  .steps-sec .lead{margin:0 auto 56px}
+  .steps-sec .lead{margin:22px auto 56px}
   .steps{
     list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;position:relative;
   }
   .steps::before{
-    content:"";position:absolute;top:44px;left:16%;right:16%;height:6px;background:var(--red);z-index:0;
+    content:"";position:absolute;top:43px;left:16%;right:16%;height:4px;background:var(--gold-grad);z-index:0;box-shadow:0 0 14px rgba(233,207,138,.35);
   }
   .step{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:20px}
   .step .num{
     width:88px;height:88px;border-radius:50%;
     display:grid;place-items:center;
-    background:var(--red);border:4px solid #fff;
+    border:5px solid transparent;
+    background:radial-gradient(circle at 35% 30%,#ef3b44,#c3141f 70%) padding-box,var(--gold-grad) border-box;
     font-weight:900;font-size:44px;
-    box-shadow:0 8px 24px rgba(0,0,0,.35);
+    box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 26px rgba(233,207,138,.35);
   }
   .step p{font-size:clamp(17px,1.7vw,21px);font-weight:500;max-width:16ch}
   .step p b{font-weight:800}
@@ -160,6 +172,18 @@
   .prize .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,80px);align-items:center}
   .prize h2 em{font-style:normal;display:block;font-size:.55em;margin-top:.35em;opacity:.95}
   .prize .lead{margin:22px 0 0}
+  .prize-note{margin-top:26px;display:grid;gap:10px;max-width:52ch;padding:18px 22px;border-radius:18px;
+    border:1.5px solid transparent;background:linear-gradient(160deg,rgba(13,40,92,.9),rgba(10,30,70,.9)) padding-box,var(--gold-grad) border-box;
+    font-size:15px;font-weight:500;box-shadow:0 14px 34px rgba(0,0,0,.25)}
+  .prize-note p{display:flex;gap:12px;align-items:flex-start}
+  .prize-note p::before{content:"";flex:none;width:10px;height:10px;margin-top:6px;rotate:45deg;background:var(--gold-grad)}
+  .prize-note b{color:var(--gold-2)}
+  /* destellos dorados en el fondo del premio */
+  .prize .wrap::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+    background:radial-gradient(3px 3px at 12% 70%,#ffe9a8,transparent 70%),radial-gradient(2px 2px at 48% 12%,#ffe9a8,transparent 70%),
+      radial-gradient(3px 3px at 90% 60%,#ffe9a8,transparent 70%),radial-gradient(2px 2px at 70% 92%,#ffe9a8,transparent 70%);
+    animation:twinkle 3s ease-in-out infinite alternate-reverse}
+  .prize .wrap{position:relative}
   .gem-stage{position:relative;display:grid;place-items:center;aspect-ratio:5/4}
   .gem-stage::before{
     content:"";position:absolute;inset:8%;border-radius:50%;
@@ -180,51 +204,76 @@
   @keyframes spark{0%,100%{transform:scale(.4) rotate(0);opacity:.2}50%{transform:scale(1) rotate(45deg);opacity:1}}
 
   /* ---------- Producto ---------- */
-  .product{background:linear-gradient(180deg,#0e3d84 0%,var(--navy) 100%)}
-  .product .head{text-align:center;margin-bottom:56px}
-  .product .head .gold-tag{font-size:clamp(28px,4vw,48px);margin:10px 0 18px}
-  .product .head .lead{margin:0 auto}
-  .product-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:center}
-  .pack{
-    filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));
-    transform:rotate(-3deg);width:100%;max-width:500px;margin-inline:auto;
+  .product{background:radial-gradient(70% 50% at 50% 0%,rgba(233,207,138,.16),transparent 70%),linear-gradient(180deg,#0e3d84 0%,var(--navy) 100%)}
+  .product .head{text-align:center;margin-bottom:clamp(40px,6vw,70px);display:flex;flex-direction:column;align-items:center}
+  .product .head .red-tag{font-size:clamp(14px,1.4vw,18px)}
+  .head-logo{width:clamp(150px,16vw,220px);margin:18px 0 6px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35))}
+  .diamond-band{width:min(640px,92%);filter:drop-shadow(0 14px 30px rgba(0,0,0,.35)) drop-shadow(0 0 30px rgba(233,207,138,.25))}
+  .product-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,5vw,64px);align-items:center}
+  .pack-stage{position:relative;display:grid;place-items:center}
+  .pack-stage::before{content:"";position:absolute;inset:6% 4%;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,236,180,.45),rgba(233,207,138,.12) 45%,transparent 70%);filter:blur(6px)}
+  .pack{position:relative;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));transform:rotate(-3deg);width:100%;max-width:460px;margin-inline:auto}
+  .benefits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;min-width:0}
+  .benefit{
+    display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:24px 20px 22px;border-radius:22px;
+    border:1.5px solid transparent;
+    background:linear-gradient(165deg,#173a78 0%,#102a5a 100%) padding-box,var(--gold-grad) border-box;
+    box-shadow:0 18px 40px rgba(0,0,0,.28);
   }
-  .claims{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;min-width:0}
-  .claim{
-    display:grid;grid-template-columns:96px 1fr;gap:20px;align-items:center;
-    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
-    border-radius:20px;padding:16px 20px 16px 16px;
-  }
-  .claim .ico{
-    width:96px;height:96px;border-radius:16px;overflow:hidden;
-    display:grid;place-items:center;font-weight:900;font-size:30px;
-    background:linear-gradient(135deg,var(--gold-1),var(--gold-2) 45%,var(--gold-3));color:var(--navy);
-  }
-  .claim .ico img{width:100%;height:100%;object-fit:cover}
-  .claim h3{font-size:clamp(18px,1.8vw,22px);font-weight:800;text-transform:uppercase;line-height:1.15}
-  .claim p{font-size:15px;opacity:.85;margin-top:4px}
-  .claim sup{font-size:.55em}
+  .medal{width:118px;aspect-ratio:1;border-radius:50%;padding:4px;flex:none;position:relative;
+    background:var(--gold-grad);box-shadow:0 10px 26px rgba(0,0,0,.35),0 0 26px rgba(233,207,138,.35)}
+  .medal > span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;
+    background:radial-gradient(circle at 50% 40%,#2a79d6,#0b3d8a 70%)}
+  .medal img{width:100%;height:100%;object-fit:cover}
+  .medal.pb img{object-fit:contain;width:92%;height:92%}
+  .medal.logo img{object-fit:contain;width:80%;height:auto}
+  .medal .no1{position:absolute;right:-6px;bottom:2px;background:var(--gold-grad);color:var(--navy-deep);font-weight:900;font-size:13px;
+    padding:.25em .6em;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,.35)}
+  .benefit h3{font-size:clamp(16px,1.45vw,19px);font-weight:900;text-transform:uppercase;line-height:1.15;letter-spacing:.01em}
+  .benefit h3 .gold-text{display:block}
+  .benefit p{font-size:14.5px;opacity:.86;line-height:1.45}
+  .benefit sup{font-size:.55em}
 
+  /* Sartén interactiva: antes / después */
   .pans{
-    display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,70px);align-items:center;
-    margin-top:clamp(56px,8vw,100px);padding:clamp(28px,4vw,48px);border-radius:28px;
-    background:radial-gradient(90% 120% at 20% 40%,rgba(120,190,255,.28),transparent 60%),linear-gradient(135deg,#0f5bb5,#0b3a80);
-    border:1px solid rgba(255,255,255,.18);overflow:hidden;
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:center;
+    margin-top:clamp(56px,8vw,100px);padding:clamp(24px,4vw,48px);border-radius:28px;
+    border:1.5px solid transparent;
+    background:radial-gradient(90% 120% at 25% 45%,rgba(120,190,255,.30),transparent 60%) padding-box,linear-gradient(135deg,#0f5bb5,#0b3a80) padding-box,var(--gold-grad) border-box;
+    box-shadow:0 24px 60px rgba(0,0,0,.3);overflow:hidden;
   }
-  .pan{width:100%;max-width:300px;margin-inline:auto;transform:rotate(-14deg);filter:drop-shadow(0 26px 30px rgba(0,0,0,.45))}
+  .scrub{position:relative;width:100%;max-width:470px;aspect-ratio:1;margin-inline:auto;cursor:none;touch-action:none;user-select:none;-webkit-user-select:none}
+  .scrub img,.scrub canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .scrub .scrub-clean{filter:drop-shadow(0 26px 30px rgba(0,0,0,.45))}
+  .scrub canvas{transition:opacity .8s ease}
+  .scrub .scrub-dirty{display:none!important}
+  .scrub-tab{position:absolute!important;inset:auto!important;left:0;top:0;width:27%!important;height:auto!important;z-index:3;
+    filter:drop-shadow(0 12px 16px rgba(0,0,0,.45));will-change:transform}
+  .scrub.idle .scrub-tab{animation:tabIdle 2.4s ease-in-out infinite}
+  @keyframes tabIdle{0%,100%{margin-top:0;rotate:-6deg}50%{margin-top:-12px;rotate:6deg}}
+  .scrub-hint{position:absolute;left:50%;bottom:6%;translate:-50% 0;z-index:4;white-space:nowrap;pointer-events:none;
+    background:var(--gold-grad);color:var(--navy-deep);font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;
+    padding:.55em 1.1em;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.35);transition:opacity .4s}
+  .scrub:not(.idle) .scrub-hint,.scrub.done .scrub-hint{opacity:0}
+  .scrub.done::after{content:"";position:absolute;inset:8%;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle,rgba(255,255,255,.45),transparent 60%);animation:shineOnce 1.2s ease-out forwards}
+  @keyframes shineOnce{from{opacity:1;scale:.6}to{opacity:0;scale:1.15}}
   .red-tag{
     display:inline-block;background:var(--red);color:#fff;font-weight:900;letter-spacing:.04em;
     font-size:clamp(16px,1.8vw,22px);padding:.3em 1.1em;clip-path:polygon(5% 0,100% 0,95% 100%,0 100%);
   }
   .pans-title{font-weight:900;text-transform:uppercase;font-size:clamp(32px,4.6vw,58px);line-height:1;margin:14px 0 18px}
-  .pans .lead sup{font-size:.6em}
+  .scrub-meter{display:flex;align-items:center;gap:14px;margin:26px 0 20px;font-weight:800;font-size:15px}
+  .scrub-meter .bar{flex:1;max-width:260px;height:10px;border-radius:999px;background:rgba(255,255,255,.15);overflow:hidden}
+  .scrub-meter .bar i{display:block;height:100%;width:0;background:var(--gold-grad);border-radius:inherit;transition:width .25s ease}
+  .scrub-meter output{min-width:9ch}
   .disclaimer{font-size:11.5px;line-height:1.5;opacity:.62;margin-top:36px;text-align:center;max-width:none}
   .disclaimer sup{font-size:.8em;margin-right:1px}
-  .pans .disclaimer{margin-top:18px;text-align:left}
 
 
   /* ---------- Footer ---------- */
-  footer{background:#0d1a35;border-top:6px solid var(--red);padding:56px 0 100px;font-size:12.5px;color:rgba(255,255,255,.7)}
+  footer{background:#0d1a35;border-top:4px solid transparent;border-image:var(--gold-grad) 1;padding:56px 0 100px;font-size:12.5px;color:rgba(255,255,255,.7)}
   footer .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:28px}
   footer .brand{display:block;height:52px;width:auto}
   footer .brand + p{margin-top:10px;font-size:14px;max-width:34ch}
@@ -251,7 +300,7 @@
 
   /* Movimiento ligado al scroll (lo calcula el script; usa translate/rotate para no pisar las animaciones) */
   .gem-stage{perspective:1100px}
-  .gem-stage,.gem,.pack,.pan,.claim,.steps .num{will-change:translate,rotate}
+  .gem-stage,.gem,.pack,.medal,.steps .num{will-change:translate,rotate}
   .beams::before{translate:0 calc(var(--p,0) * 90px)}
 
   /* ---------- Preloader ---------- */
@@ -341,12 +390,19 @@
     .reveal{opacity:1;transform:none}
   }
 
+  @media (max-width:560px){
+    .benefits{grid-template-columns:minmax(0,1fr)}
+    .benefit{display:grid;grid-template-columns:84px minmax(0,1fr);text-align:left;align-items:center;gap:6px 16px}
+    .benefit .medal{width:84px;grid-row:span 2}
+    .benefit h3{font-size:15px}
+    .benefit p{font-size:14px}
+    .medal .no1{font-size:11px}
+  }
   @media (max-width:860px){
     .topbar nav{display:none}
     .prize .wrap,.product-grid{grid-template-columns:minmax(0,1fr)}
-    .pack{max-width:min(340px,82%)}
-    .product .head{margin-bottom:36px}
-    .product .head .gold-tag{font-size:clamp(20px,6.4vw,34px);white-space:nowrap}
+    .pack{max-width:min(300px,72%)}
+    .prize-note{margin-inline:auto;text-align:left}
     .nav-logo img{height:36px}
     .topbar .wrap{height:58px}
     .gem-stage{width:min(100%,360px);aspect-ratio:3/2}
@@ -359,13 +415,11 @@
     .steps::before{top:0;bottom:0;left:50%;right:auto;width:6px;height:auto;transform:translateX(-50%)}
     .step{background:var(--navy);padding:6px 0}
     .pans{grid-template-columns:minmax(0,1fr);text-align:center}
-    .pan{max-width:180px}
+    .scrub{max-width:340px}
     .pans .lead{margin-inline:auto}
-    .pans .disclaimer{text-align:center}
-    .claim{grid-template-columns:64px minmax(0,1fr);gap:14px;padding:14px;border-radius:16px}
-    .claim .ico{width:64px;height:64px;font-size:20px;border-radius:12px}
-    .claim h3{font-size:16px}
-    .claim p{font-size:14px}
+    .scrub-meter{justify-content:center}
+    .benefit{padding:20px 16px}
+    .gold-rule.left{margin-left:auto}
   }
 </style>
 </head>
@@ -397,8 +451,8 @@
 </header>
 
 <!-- HERO: key visual oficial de fondo -->
-  <header class="hero" role="img" aria-label="Nuevo. Por ser socio de El Club Carrefour, gana un diamante con la compra de Finish Diamond.">
-    <h1>Por ser socio de El Club Carrefour, gana un diamante con la compra de Finish Diamond</h1>
+  <header class="hero" role="img" aria-label="Finish, marca nº1. Gana un diamante con la compra de Finish Diamond.">
+    <h1>Gana un diamante con la compra de Finish Diamond</h1>
     <nav class="hero-nav" aria-label="Principal">
       <div class="wrap">
         <a href="#participar">Cómo participar</a>
@@ -413,11 +467,12 @@
   <section class="steps-sec" id="participar">
     <div class="wrap">
       <h2 class="reveal">Cómo participar</h2>
+      <span class="gold-rule reveal" aria-hidden="true"></span>
       <p class="lead reveal">Tres pasos y ya estás dentro del sorteo. Guarda el ticket de compra: lo necesitarás para participar.</p>
       <ol class="steps">
-        <li class="step reveal"><span class="num">1</span><p><b>Compra</b> 1 pack Finish Diamond</p></li>
-        <li class="step reveal"><span class="num">2</span><p><b>Pasa</b> tu tarjeta de El Club Carrefour en caja</p></li>
-        <li class="step reveal"><span class="num">3</span><p><b>Rellena</b> tus datos, <b>sube</b> el ticket y entra en el sorteo</p></li>
+        <li class="step reveal"><span class="num">1</span><p><b>Compra</b> 1 pack de Finish Diamond</p></li>
+        <li class="step reveal"><span class="num">2</span><p><b>Rellena</b> tus datos</p></li>
+        <li class="step reveal"><span class="num">3</span><p><b>Sube</b> tu ticket de compra</p></li>
       </ol>
     </div>
   </section>
@@ -426,9 +481,14 @@
   <section class="prize beams" id="premio">
     <div class="wrap">
       <div class="reveal">
-        <span class="eyebrow">EL PREMIO</span>
-        <h2>Gana un diamante <em>con la compra de Finish Diamond</em></h2>
-        <p class="lead">Brillo de verdad, dentro y fuera del lavavajillas. Cada compra de Finish Diamond con tu tarjeta de El Club Carrefour es una participación para llevarte un diamante auténtico.</p>
+        <span class="eyebrow gold">EL PREMIO</span>
+        <h2>Un diamante <span class="gold-text">cada mes</span> <em>con la compra de Finish Diamond</em></h2>
+        <span class="gold-rule left" aria-hidden="true"></span>
+        <p class="lead">Durante todo 2027 sorteamos un diamante auténtico al mes: 12 diamantes y 12 oportunidades de brillar. Compra Finish Diamond, sube tu ticket y entra en el sorteo.</p>
+        <div class="prize-note">
+          <p><span><b>Una participación por persona</b> durante toda la promoción.</span></p>
+          <p><span><b>En enero</b>, promoción exclusiva en El Corte Inglés. <b>De febrero a diciembre</b>, en todos los establecimientos.</span></p>
+        </div>
       </div>
       <div class="gem-stage reveal" aria-hidden="true">
         <img class="gem" src="assets/diamante.webp" width="1600" height="1108" alt="">
@@ -443,39 +503,49 @@
   <section class="product" id="producto">
     <div class="wrap">
       <div class="head reveal">
-        <span class="eyebrow">NUEVO</span><br>
-        <span class="gold-tag">FINISH DIAMOND</span>
-        <p class="lead">La mejor limpieza y brillo de la gama Finish<sup>2</sup>, ahora con una Powerball 3 veces más grande<sup>1</sup>.</p>
+        <span class="red-tag">NUEVO</span>
+        <img class="head-logo" src="assets/finish-logo.png" width="500" height="335" alt="Finish">
+        <img class="diamond-band" src="assets/diamond-band.png" width="924" height="234" alt="Diamond">
       </div>
       <div class="product-grid">
-        <img class="pack reveal" src="assets/pack.webp" width="882" height="1100" alt="Pack de Finish Powerball Ultimate Diamond">
-        <div class="claims">
-          <div class="claim reveal">
-            <div class="ico"><img src="assets/powerball.jpg" alt=""></div>
-            <div><h3>Powerball 3x más grande<sup>1</sup></h3><p>Más poder concentrado en cada pastilla.</p></div>
-          </div>
-          <div class="claim reveal">
-            <div class="ico">Nº1</div>
-            <div><h3>Contra manchas difíciles</h3><p>Elimina restos incrustados y es eficaz en sartenes, incluso en ciclos cortos.</p></div>
-          </div>
-          <div class="claim reveal">
-            <div class="ico">✦</div>
-            <div><h3>La mejor limpieza y brillo<sup>2</sup></h3><p>Vajilla y cristalería relucientes, lavado tras lavado.</p></div>
-          </div>
-          <div class="claim reveal">
-            <div class="ico">#1</div>
-            <div><h3>Marca nº1<sup>3</sup></h3><p>La marca de lavavajillas automático más vendida.</p></div>
-          </div>
+        <div class="pack-stage reveal"><img class="pack" src="assets/pack.webp" width="882" height="1100" alt="Pack de Finish Powerball Ultimate Diamond"></div>
+        <div class="benefits">
+          <article class="benefit reveal">
+            <span class="medal"><span><img src="assets/ben-ollas.webp" width="720" height="720" alt=""></span></span>
+            <h3><span class="gold-text">Nuestro Nº1</span> en ollas y sartenes</h3>
+            <p>Resultados excepcionales incluso con la suciedad más difícil de ollas y sartenes.</p>
+          </article>
+          <article class="benefit reveal">
+            <span class="medal pb"><span><img src="assets/powerball.webp" width="720" height="720" alt=""></span></span>
+            <h3><span class="gold-text">Powerball</span> 3x más grande<sup>1</sup></h3>
+            <p>Para la mejor limpieza y brillo de Finish<sup>2</sup>.</p>
+          </article>
+          <article class="benefit reveal">
+            <span class="medal"><span><img src="assets/ben-desincrustante.webp" width="720" height="720" alt=""></span></span>
+            <h3><span class="gold-text">Extra poder</span> desincrustante</h3>
+            <p>Elimina la suciedad más incrustada, incluso los restos de comida más difíciles.</p>
+          </article>
+          <article class="benefit reveal">
+            <span class="medal logo"><span><img src="assets/finish-logo.png" width="500" height="335" alt=""></span><b class="no1">Nº1</b></span>
+            <h3><span class="gold-text">Marca Nº1<sup>3</sup></span></h3>
+            <p>Finish, la marca líder en lavavajillas, con la confianza de millones de consumidores.</p>
+          </article>
         </div>
       </div>
-      <p class="disclaimer"><sup>1</sup> vs Ultimate Plus basado en comparación de peso. <sup>2</sup> La mejor limpieza y brillo dentro de la gama Finish corresponde a Finish Ultimate Diamond. <sup>3</sup> La marca Finish es la nº1 en ventas globales por valor en la categoría de Lavavajillas Automático (fuente: datos Nielsen IQ RMS).</p>
       <div class="pans" id="ollas">
-        <img class="pan reveal" src="assets/sarten.webp" width="712" height="1200" alt="Sartén limpia con una pastilla Finish Diamond">
+        <div class="scrub idle reveal" id="scrub">
+          <img class="scrub-clean" src="assets/pan-limpia.webp" width="900" height="900" alt="Sartén: antes y después de lavarla con Finish Diamond">
+          <img class="scrub-dirty" src="assets/pan-sucia.webp" width="900" height="900" alt="" hidden>
+          <canvas aria-hidden="true"></canvas>
+          <img class="scrub-tab" src="assets/pastilla-cursor.png" width="176" height="240" alt="" aria-hidden="true">
+          <span class="scrub-hint">Pasa la pastilla</span>
+        </div>
         <div class="reveal">
           <span class="red-tag">NUESTRO Nº1</span>
-          <h3 class="pans-title">En ollas<br>y sartenes</h3>
-          <p class="lead">Grasa quemada, restos pegados, fondos imposibles… Finish Diamond arranca la suciedad más difícil de ollas y sartenes y deja la vajilla con <b>la mejor limpieza y brillo</b> de la gama Finish<sup>2</sup>.</p>
-          <p class="disclaimer"><sup>2</sup> La mejor limpieza y brillo dentro de la gama Finish corresponde a Finish Ultimate Diamond.</p>
+          <h3 class="pans-title">En ollas<br><span class="gold-text">y sartenes</span></h3>
+          <p class="lead">Pasa la pastilla por la sartén y descubre el antes y el después: Finish Diamond arranca la grasa quemada y los restos más pegados.</p>
+          <div class="scrub-meter" aria-live="polite"><span class="bar"><i id="scrubBar"></i></span><output id="scrubPct">0 % limpia</output></div>
+          <button class="btn btn-ghost btn-sm" id="scrubBtn" type="button">Ver el después</button>
         </div>
       </div>
     </div>
@@ -489,7 +559,7 @@
     <div class="cols">
       <div>
         <img class="brand" src="assets/finish-logo.png" width="500" height="335" alt="Finish">
-        <p>Sorteo de un diamante entre los socios de El Club Carrefour que compren Finish Diamond.</p>
+        <p>Sorteo de un diamante al mes durante 2027 entre quienes compren Finish Diamond.</p>
       </div>
       <div>
         <h4>Promoción</h4>
@@ -510,7 +580,7 @@
       </div>
     </div>
     <div class="legal">
-      <p>Promoción válida del 1 de enero al 31 de diciembre de 2027 en <span class="tbd">[centros participantes]</span>, exclusiva para socios de El Club Carrefour mayores de 18 años. Consulta las <a href="#bases-legales" data-modal="m-bases">bases legales</a> completas.</p>
+      <p>Promoción válida del 1 de enero al 31 de diciembre de 2027 para mayores de 18 años residentes en <span class="tbd">[territorio]</span>. Durante el mes de enero, exclusiva en El Corte Inglés; de febrero a diciembre, en todos los establecimientos. Una participación por persona. Un diamante al mes. Consulta las <a href="#bases-legales" data-modal="m-bases">bases legales</a> completas.</p>
     </div>
     <div class="bottom">
       <p>© 2026 <span class="tbd">[Titular / razón social]</span>. Todos los derechos reservados.</p>
@@ -533,22 +603,26 @@
   <div class="lm-body">
     <p class="lm-note">Texto base pendiente de revisión legal. Los datos entre corchetes deben completarse antes de publicar.</p>
     <h3>1. Entidad organizadora</h3>
-    <p><span class="tbd">[Razón social del organizador]</span>, con CIF <span class="tbd">[CIF]</span> y domicilio en <span class="tbd">[Domicilio social]</span> (en adelante, «el Organizador»), organiza la promoción «Gana un diamante con Finish Diamond» en colaboración con El Club Carrefour.</p>
+    <p><span class="tbd">[Razón social del organizador]</span>, con CIF <span class="tbd">[CIF]</span> y domicilio en <span class="tbd">[Domicilio social]</span> (en adelante, «el Organizador»), organiza la promoción «Gana un diamante con Finish Diamond».</p>
     <h3>2. Periodo promocional</h3>
     <p>La promoción estará vigente desde el 1 de enero de 2027 hasta el 31 de diciembre de 2027, ambos incluidos.</p>
+    <ul>
+      <li><b>Del 1 al 31 de enero de 2027:</b> promoción exclusiva para compras realizadas en El Corte Inglés <span class="tbd">[tiendas físicas / elcorteingles.es]</span>.</li>
+      <li><b>Del 1 de febrero al 31 de diciembre de 2027:</b> válida para compras en cualquier establecimiento <span class="tbd">[físico u online]</span> de <span class="tbd">[territorio]</span>.</li>
+    </ul>
     <h3>3. Ámbito y participantes</h3>
-    <p>Pueden participar las personas físicas mayores de 18 años, residentes en <span class="tbd">[territorio]</span>, que sean socias de El Club Carrefour. Quedan excluidos los empleados del Organizador, de Carrefour y de las agencias que intervienen en la promoción, así como sus familiares directos.</p>
+    <p>Pueden participar las personas físicas mayores de 18 años, residentes en <span class="tbd">[territorio]</span>. Quedan excluidos los empleados del Organizador y de las agencias que intervienen en la promoción, así como sus familiares directos.</p>
     <h3>4. Mecánica</h3>
     <ol>
-      <li>Comprar al menos 1 pack de Finish Diamond durante el periodo promocional en <span class="tbd">[centros participantes / carrefour.es]</span>, identificándose con la tarjeta de El Club Carrefour.</li>
-      <li>Pulsar «¡Quiero participar!» en esta web y completar el formulario con los datos solicitados.</li>
+      <li>Comprar al menos 1 pack de Finish Diamond durante el periodo promocional en un establecimiento válido según el punto 2.</li>
+      <li>Pulsar «¡Quiero participar!» en esta web y rellenar el formulario con los datos solicitados.</li>
       <li>Subir una foto legible del ticket de compra, en el que deben verse la fecha, el establecimiento y el producto.</li>
     </ol>
-    <p>Cada ticket válido da derecho a una participación, <span class="tbd">[con un máximo de X participaciones por persona / sin límite]</span>. Un mismo ticket solo puede registrarse una vez. El Organizador podrá solicitar el ticket original para validar la participación.</p>
+    <p><b>Cada persona solo puede participar una vez</b> durante toda la promoción, con independencia del número de compras realizadas. Se considerarán duplicadas las participaciones con el mismo <span class="tbd">[DNI / email / teléfono]</span>, y solo será válida la primera registrada. Un mismo ticket solo puede registrarse una vez. El Organizador podrá solicitar el ticket original para validar la participación.</p>
     <h3>5. Premio</h3>
-    <p>Se sorteará 1 diamante auténtico de <span class="tbd">[X quilates, talla, certificado]</span>, con un valor aproximado de <span class="tbd">[importe]</span> €. El premio no podrá canjearse por dinero ni por otro premio, y es personal e intransferible.</p>
+    <p>Se sortearán 12 diamantes auténticos, uno por cada mes de la promoción, de <span class="tbd">[X quilates, talla, certificado]</span> y con un valor aproximado de <span class="tbd">[importe]</span> € cada uno. Los premios no podrán canjearse por dinero ni por otro premio, y son personales e intransferibles. Cada persona solo podrá ganar un premio.</p>
     <h3>6. Sorteo y comunicación al ganador</h3>
-    <p>El sorteo se realizará ante notario el <span class="tbd">[fecha del sorteo]</span> entre todas las participaciones válidas. Se elegirán 1 ganador y <span class="tbd">[X]</span> suplentes. Se contactará con la persona ganadora por email y teléfono; si no responde en un plazo de <span class="tbd">[X]</span> días naturales o no cumple los requisitos, el premio pasará al primer suplente.</p>
+    <p>Se realizará un sorteo mensual ante notario <span class="tbd">[en los X primeros días del mes siguiente]</span> entre las participaciones válidas registradas durante ese mes <span class="tbd">[o: entre todas las participaciones válidas registradas hasta ese momento que no hayan resultado premiadas]</span>. En cada sorteo se elegirán 1 ganador y <span class="tbd">[X]</span> suplentes. Se contactará con cada persona ganadora por email y teléfono; si no responde en un plazo de <span class="tbd">[X]</span> días naturales o no cumple los requisitos, el premio pasará al primer suplente.</p>
     <h3>7. Fiscalidad</h3>
     <p>El premio está sujeto a la normativa fiscal vigente. El Organizador practicará, en su caso, el ingreso a cuenta del IRPF correspondiente y emitirá el certificado oportuno a la persona ganadora.</p>
     <h3>8. Protección de datos</h3>
@@ -776,8 +850,7 @@
       ['.gem-stage', (el, p) => { el.style.rotate = (p * 22) + 'deg'; el.style.translate = `0 ${p * -50}px`; }],
       ['.gem',       (el, p) => { el.style.rotate = `y ${p * 35}deg`; }],
       ['.pack',      (el, p) => { el.style.rotate = (p * 7) + 'deg'; el.style.translate = `0 ${p * -60}px`; }],
-      ['.pan',       (el, p) => { el.style.rotate = (p * -28) + 'deg'; el.style.translate = `0 ${p * -40}px`; }],
-      ['.claim',     (el, p) => { el.style.translate = `${p * 18}px 0`; }],
+      ['.medal',     (el, p) => { el.style.rotate = (p * 18) + 'deg'; }],
       ['.steps .num',(el, p) => { el.style.rotate = (p * -40) + 'deg'; }],
       ['.prize',     (el, p) => { el.style.setProperty('--p', p.toFixed(3)); }],
     ].flatMap(([sel, fn]) => [...document.querySelectorAll(sel)].map(el => [el, fn]));
@@ -791,6 +864,86 @@
     addEventListener('resize', req);
     update();
   }
+
+  /* ---------- Sartén interactiva: la pastilla limpia la suciedad ---------- */
+  (() => {
+    const st = document.getElementById('scrub');
+    if (!st) return;
+    const cv = st.querySelector('canvas'), ctx = cv.getContext('2d');
+    const tab = st.querySelector('.scrub-tab'), bar = document.getElementById('scrubBar'), out = document.getElementById('scrubPct'), btn = document.getElementById('scrubBtn');
+    const dirty = st.querySelector('.scrub-dirty');
+    const N = 40, R_DIRT = .40;                 // rejilla para medir cuánto se ha limpiado (zona con suciedad: radio 40 % del lado)
+    let size = 0, grid, total = 0, clean = 0, last = null, started = false, done = false, auto = 0;
+    function setup(){
+      size = st.clientWidth; if (!size) return;
+      const dpr = Math.min(2, devicePixelRatio || 1);
+      cv.width = cv.height = Math.round(size * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.clearRect(0, 0, size, size);
+      if (dirty.complete && dirty.naturalWidth) ctx.drawImage(dirty, 0, 0, size, size);
+      grid = new Uint8Array(N * N); total = 0; clean = 0;
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++)
+        if (Math.hypot((x + .5) / N - .5, (y + .5) / N - .5) < R_DIRT){ grid[y * N + x] = 1; total++; }
+      cv.style.opacity = 1; st.classList.remove('done'); done = false; last = null;
+      paintMeter(); park();
+    }
+    function park(){ place(size * .5, size * .52); st.classList.add('idle'); }
+    function place(x, y){ tab.style.transform = `translate(${x - tab.offsetWidth / 2}px, ${y - tab.offsetHeight * .55}px)`; }
+    function dab(x, y){
+      const r = size * .11;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(.6, 'rgba(0,0,0,.9)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      const cr = r * .75 / size * N, cx = x / size * N, cy = y / size * N;
+      for (let j = Math.max(0, Math.floor(cy - cr)); j <= Math.min(N - 1, Math.ceil(cy + cr)); j++)
+        for (let i = Math.max(0, Math.floor(cx - cr)); i <= Math.min(N - 1, Math.ceil(cx + cr)); i++)
+          if (grid[j * N + i] === 1 && Math.hypot(i + .5 - cx, j + .5 - cy) <= cr){ grid[j * N + i] = 2; clean++; }
+    }
+    function stroke(x, y){
+      if (done) return;
+      if (last){ const d = Math.hypot(x - last.x, y - last.y), step = size * .03, n = Math.ceil(d / step);
+        for (let k = 1; k <= n; k++) dab(last.x + (x - last.x) * k / n, last.y + (y - last.y) * k / n); }
+      else dab(x, y);
+      last = {x, y}; paintMeter();
+    }
+    function paintMeter(){
+      const pct = done ? 100 : Math.min(99, Math.round(clean / total * 100));
+      bar.style.width = pct + '%'; out.textContent = pct + ' % limpia';
+      btn.textContent = done ? 'Volver a ensuciar' : 'Ver el después';
+      if (!done && pct >= 88) finish();
+    }
+    function finish(){
+      done = true; cv.style.opacity = 0; st.classList.add('done'); paintMeter();
+      Track.track('sarten', 'Limpia');
+    }
+    function begin(){ if (!started){ started = true; Track.track('sarten', 'Empieza a limpiar'); } st.classList.remove('idle'); }
+    const pos = e => { const r = st.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; };
+    st.addEventListener('pointerdown', e => { if (auto) return; begin(); last = null; const p = pos(e); place(p.x, p.y); stroke(p.x, p.y); });
+    st.addEventListener('pointermove', e => {
+      if (auto) return;
+      if (e.pointerType !== 'mouse' && !e.buttons) return;      // en táctil limpia solo mientras se arrastra
+      begin(); const p = pos(e); place(p.x, p.y); stroke(p.x, p.y);
+    });
+    st.addEventListener('pointerleave', () => { if (!auto){ last = null; park(); } });
+    st.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse'){ last = null; } });
+    // Botón: limpieza automática en espiral (también sirve con teclado) o volver a empezar
+    btn.addEventListener('click', () => {
+      if (done){ setup(); return; }
+      begin(); last = null; const t0 = performance.now(), D = 1800;
+      cancelAnimationFrame(auto);
+      const run = now => {
+        const k = Math.min(1, (now - t0) / D), a = k * Math.PI * 7, rr = size * (.06 + .34 * k);
+        const x = size / 2 + Math.cos(a) * rr, y = size / 2 + Math.sin(a) * rr;
+        place(x, y); stroke(x, y);
+        if (k < 1 && !done) auto = requestAnimationFrame(run); else { auto = 0; if (!done) finish(); setTimeout(() => { last = null; park(); }, 400); }
+      };
+      auto = requestAnimationFrame(run);
+    });
+    if (dirty.complete) setup(); else dirty.addEventListener('load', setup);
+    let w0 = 0; new ResizeObserver(() => { if (st.clientWidth !== w0){ w0 = st.clientWidth; setup(); } }).observe(st);
+  })();
 
   /* ---------- Modales legales ---------- */
   const Modal = (() => {

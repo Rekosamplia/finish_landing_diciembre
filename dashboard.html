@@ -176,7 +176,7 @@ function toSessions(events){
     if(!s){
       s = { id:e.sesion, visitante:e.visitante, inicio:e.fecha, fin:e.fecha, dispositivo:e.dispositivo, origen:e.utm_source || refHost(e.origen),
             medio:e.utm_medium, campana:e.utm_campaign, recurrente:false, secciones:new Set(), scroll:0, tiempo:0,
-            clics:[], faqs:[], menu:[], enlaces:[], socio:0, eventos:0 };
+            clics:[], faqs:[], menu:[], enlaces:[], sarten:[], socio:0, eventos:0 };
       m.set(e.sesion, s);
     }
     s.eventos++;
@@ -192,6 +192,7 @@ function toSessions(events){
       case "clic_menu": s.menu.push(e.detalle); break;
       case "clic_enlace": s.enlaces.push(e.detalle); break;
       case "clic_hazte_socio": s.socio++; break;
+      case "sarten": s.sarten.push(e.detalle); break;
     }
   });
   // Si no llegó el evento «tiempo» (cierre brusco), se estima con la diferencia entre el primer y el último evento
@@ -228,7 +229,7 @@ function demoData(){
       const vis = rec ? visitors[Math.floor(rnd()*visitors.length)] : Math.random().toString(16).slice(2,10);
       if(!rec) visitors.push(vis);
       const dev = pick(["Móvil","Escritorio","Tablet"],[7,2.6,.5]);
-      const src = pick(["instagram","Directo","facebook","google.com","carrefour.es","tiktok"],[5,3,2.5,2,2,1.5]);
+      const src = pick(["instagram","Directo","facebook","google.com","elcorteingles.es","tiktok"],[5,3,2.5,2,2,1.5]);
       const base = { sesion: Math.random().toString(16).slice(2)+"-demo", visitante:vis, dispositivo:dev, origen: src==="Directo"?"Directo":"https://"+src+"/",
         utm_source: ["instagram","facebook","tiktok"].includes(src) ? src : "", utm_medium: ["instagram","facebook","tiktok"].includes(src) ? "paid_social" : "",
         utm_campaign: ["instagram","facebook","tiktok"].includes(src) ? pick(["diamante_lanzamiento","diamante_retargeting"],[3,1]) : "" };
@@ -239,6 +240,7 @@ function demoData(){
       [25,50,75,100].forEach((m,i) => { if(depth > i*.22+.08){ push("scroll", m+"%", m); scroll = m; } });
       const order = ["Cómo participar","El premio","Producto","Ollas y sartenes","Footer legal"];
       order.forEach((sct,i) => { if(depth > i*.13+.05) push("seccion", sct); });
+      if(depth > .45 && rnd() < .35){ push("sarten","Empieza a limpiar"); if(rnd() < .6) push("sarten","Limpia"); }
       if(rnd() < .12) push("clic_menu", pick(["Cómo participar","El premio","Finish Diamond"],[4,2,2]));
       if(depth > .85 && rnd() < .25) push("clic_enlace", pick(LEG,[5,2,1,3,1]));
       const pClic = (dev==="Móvil"?.2:.14) + (rec?.15:0) + (base.utm_campaign==="diamante_retargeting"?.12:0);
@@ -365,7 +367,8 @@ function render(){
       <section class="card c6"><h2>Secciones vistas</h2><p class="sub">% de visitas que llegan a ver cada sección</p>${barList(SECCIONES.map(n=>[n, rows.filter(s=>s.secciones.has(n)).length]), total, {scale100:true})}</section>
 
       <section class="card c6"><h2>Profundidad de scroll</h2><p class="sub">% de visitas que bajan al menos hasta…</p>${barList([25,50,75,100].map(m=>[m+" % de la página", rows.filter(s=>s.scroll>=m).length]), total, {scale100:true})}</section>
-      <section class="card c6"><h2>Otros clics</h2><p class="sub">Menú y enlaces legales</p>${barList([
+      <section class="card c6"><h2>Otros clics</h2><p class="sub">Sartén interactiva, menú y enlaces legales</p>${barList([
+          ...countBy(rows, s=>s.sarten).map(([k,v])=>["Sartén · "+k, v]),
           ...countBy(rows, s=>s.enlaces),
           ...countBy(rows, s=>s.menu).map(([k,v])=>["Menú · "+k, v])].filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,10), 0, {unit:"clics"})}</section>
 
