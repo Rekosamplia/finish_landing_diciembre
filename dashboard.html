@@ -152,7 +152,7 @@ const DATA_URL = "https://script.google.com/macros/s/AKfycby7Wo7UJmfEGnlBXMRwOzr
 const SHEET_URL = "https://script.google.com/macros/s/AKfycby7Wo7UJmfEGnlBXMRwOzrNLQpcGxU647u83tNpFGPplAs_nYFoWYIWvRUOqCdt9ci51A/exec";
 
 const KEY_STORE = "finish_diamond_dashboard_clave";
-const SECCIONES = ["Cómo participar","El premio","Producto","Ollas y sartenes","Preguntas frecuentes","Footer legal"];
+const SECCIONES = ["Cómo participar","El premio","Producto","Ollas y sartenes","Footer legal"];
 const BOTONES = { bajo_kv:"Bajo el KV", barra_fija:"Barra fija superior", menu_hero:"Menú del header", kv_movil:"Botón del KV (móvil)",
   flotante:"Botón flotante", flotante_movil:"Botón flotante", como_participar:"Sección Cómo participar", producto:"Sección Producto", otro:"Otro" };
 
@@ -217,7 +217,6 @@ async function loadRemote(clave){
 function demoData(){
   let seed = 11; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
   const pick = (arr, w) => { let t = rnd()*w.reduce((a,b)=>a+b,0); for(let i=0;i<arr.length;i++){ if((t-=w[i])<0) return arr[i]; } return arr.at(-1); };
-  const FAQ = ["¿Quién puede participar?","¿Cómo participo?","¿Cuántas veces puedo participar?","¿Vale la compra online?","¿Cuándo es el sorteo y cómo sabré si he ganado?"];
   const LEG = ["Bases legales del sorteo","Política de privacidad","Política de cookies","finishdiamante.es","Aviso legal"];
   const ev = [], now = new Date(), visitors = [];
   for(let d=34; d>=0; d--){
@@ -238,10 +237,9 @@ function demoData(){
       const depth = rnd()**(dev==="Móvil"?.8:1.1);
       let scroll = 0;
       [25,50,75,100].forEach((m,i) => { if(depth > i*.22+.08){ push("scroll", m+"%", m); scroll = m; } });
-      const order = ["Cómo participar","El premio","Producto","Ollas y sartenes","Preguntas frecuentes","Footer legal"];
+      const order = ["Cómo participar","El premio","Producto","Ollas y sartenes","Footer legal"];
       order.forEach((sct,i) => { if(depth > i*.13+.05) push("seccion", sct); });
-      if(rnd() < .12) push("clic_menu", pick(["Cómo participar","El premio","Finish Diamond","Preguntas"],[4,2,2,2]));
-      if(depth > .7 && rnd() < .35){ push("faq", pick(FAQ,[3,5,2,2,3])); if(rnd()<.3) push("faq", pick(FAQ,[1,1,2,3,2])); }
+      if(rnd() < .12) push("clic_menu", pick(["Cómo participar","El premio","Finish Diamond"],[4,2,2]));
       if(depth > .85 && rnd() < .25) push("clic_enlace", pick(LEG,[5,2,1,3,1]));
       const pClic = (dev==="Móvil"?.2:.14) + (rec?.15:0) + (base.utm_campaign==="diamante_retargeting"?.12:0);
       if(rnd() < pClic){
@@ -366,9 +364,8 @@ function render(){
       <section class="card c6"><h2>Clics en Participar por botón</h2><p class="sub">Qué botón se pulsa (total de clics)</p>${barList(countBy(rows, s=>s.clics), clicsTot, {hot:true, unit:"clics", label:k=>BOTONES[k]||k})}</section>
       <section class="card c6"><h2>Secciones vistas</h2><p class="sub">% de visitas que llegan a ver cada sección</p>${barList(SECCIONES.map(n=>[n, rows.filter(s=>s.secciones.has(n)).length]), total, {scale100:true})}</section>
 
-      <section class="card c4"><h2>Profundidad de scroll</h2><p class="sub">% de visitas que bajan al menos hasta…</p>${barList([25,50,75,100].map(m=>[m+" % de la página", rows.filter(s=>s.scroll>=m).length]), total, {scale100:true})}</section>
-      <section class="card c4"><h2>Preguntas frecuentes</h2><p class="sub">Preguntas que se abren</p>${barList(countBy(rows, s=>s.faqs), 0, {unit:"aperturas"})}</section>
-      <section class="card c4"><h2>Otros clics</h2><p class="sub">Menú y enlaces legales</p>${barList([
+      <section class="card c6"><h2>Profundidad de scroll</h2><p class="sub">% de visitas que bajan al menos hasta…</p>${barList([25,50,75,100].map(m=>[m+" % de la página", rows.filter(s=>s.scroll>=m).length]), total, {scale100:true})}</section>
+      <section class="card c6"><h2>Otros clics</h2><p class="sub">Menú y enlaces legales</p>${barList([
           ...countBy(rows, s=>s.enlaces),
           ...countBy(rows, s=>s.menu).map(([k,v])=>["Menú · "+k, v])].filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,10), 0, {unit:"clics"})}</section>
 
@@ -400,17 +397,17 @@ function periodLabel(){ return ({hoy:"Hoy", "7":"Últimos 7 días", "30":"Últim
 const PAGE = 25;
 function tableRows(){
   const q = state.q.trim().toLowerCase();
-  return filtered().sort((a,b)=>b.inicio-a.inicio).filter(s => !q || [s.id,s.origen,s.campana,s.dispositivo,...s.clics.map(c=>BOTONES[c]||c),...s.faqs].join(" ").toLowerCase().includes(q));
+  return filtered().sort((a,b)=>b.inicio-a.inicio).filter(s => !q || [s.id,s.origen,s.campana,s.dispositivo,...s.clics.map(c=>BOTONES[c]||c)].join(" ").toLowerCase().includes(q));
 }
 function renderTable(){
   const rows = tableRows(), pages = Math.max(1, Math.ceil(rows.length/PAGE));
   state.page = Math.min(state.page, pages-1);
   const slice = rows.slice(state.page*PAGE, state.page*PAGE+PAGE);
   $("#tbl").innerHTML = rows.length ? `<div class="twrap"><table>
-    <thead><tr><th>Inicio</th><th>Visita</th><th>Dispositivo</th><th>Origen</th><th>Campaña</th><th>Secciones</th><th>Scroll</th><th>Tiempo</th><th>FAQ</th><th>Participar</th></tr></thead>
+    <thead><tr><th>Inicio</th><th>Visita</th><th>Dispositivo</th><th>Origen</th><th>Campaña</th><th>Secciones</th><th>Scroll</th><th>Tiempo</th><th>Participar</th></tr></thead>
     <tbody>${slice.map(s=>`<tr><td>${fmtDT(s.inicio)}</td><td title="${esc(s.id)}">${esc(s.id.slice(0,8))}${s.recurrente?' <span class="pill">recurrente</span>':""}</td>
       <td>${esc(s.dispositivo)}</td><td>${esc(s.origen)}</td><td>${esc(s.campana||"—")}</td>
-      <td title="${esc([...s.secciones].join(", "))}">${s.secciones.size}/${SECCIONES.length}</td><td>${s.scroll} %</td><td>${fmtDur(s.tiempo)}</td><td>${s.faqs.length||"—"}</td>
+      <td title="${esc([...s.secciones].join(", "))}">${s.secciones.size}/${SECCIONES.length}</td><td>${s.scroll} %</td><td>${fmtDur(s.tiempo)}</td>
       <td>${s.clics.length ? `<span class="pill hot" title="${esc(s.clics.map(c=>BOTONES[c]||c).join(", "))}">${esc(BOTONES[s.clics[0]]||s.clics[0])}${s.clics.length>1?` +${s.clics.length-1}`:""}</span>` : "—"}</td></tr>`).join("")}</tbody></table></div>
     <div class="pager"><span>${nf.format(state.page*PAGE+1)}–${nf.format(state.page*PAGE+slice.length)} de ${nf.format(rows.length)}</span>
       <button class="pbtn" id="pPrev" type="button" ${state.page?"":"disabled"}>Anterior</button><button class="pbtn" id="pNext" type="button" ${state.page<pages-1?"":"disabled"}>Siguiente</button></div>`

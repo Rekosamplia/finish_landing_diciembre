@@ -218,28 +218,10 @@
   }
   .pans-title{font-weight:900;text-transform:uppercase;font-size:clamp(32px,4.6vw,58px);line-height:1;margin:14px 0 18px}
   .pans .lead sup{font-size:.6em}
+  .disclaimer{font-size:11.5px;line-height:1.5;opacity:.62;margin-top:36px;text-align:center;max-width:none}
+  .disclaimer sup{font-size:.8em;margin-right:1px}
+  .pans .disclaimer{margin-top:18px;text-align:left}
 
-  /* ---------- FAQ ---------- */
-  .faq{background:var(--navy-deep)}
-  .faq h2{text-align:center;margin-bottom:44px}
-  .faq-list{max-width:820px;margin-inline:auto;display:grid;gap:14px}
-  details{
-    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
-    border-radius:18px;padding:0 24px;transition:background .2s;
-  }
-  details[open]{background:rgba(255,255,255,.1)}
-  summary{
-    list-style:none;cursor:pointer;padding:22px 36px 22px 0;position:relative;
-    font-weight:700;font-size:clamp(16px,1.5vw,18px);
-  }
-  summary::-webkit-details-marker{display:none}
-  summary::after{
-    content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);
-    width:30px;height:30px;border-radius:50%;background:var(--red);
-    display:grid;place-items:center;font-size:22px;font-weight:700;transition:transform .2s;
-  }
-  details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
-  details p{padding:0 0 22px;opacity:.88;font-size:15.5px;max-width:68ch}
 
   /* ---------- Footer ---------- */
   footer{background:#0d1a35;border-top:6px solid var(--red);padding:56px 0 100px;font-size:12.5px;color:rgba(255,255,255,.7)}
@@ -379,6 +361,7 @@
     .pans{grid-template-columns:minmax(0,1fr);text-align:center}
     .pan{max-width:180px}
     .pans .lead{margin-inline:auto}
+    .pans .disclaimer{text-align:center}
     .claim{grid-template-columns:64px minmax(0,1fr);gap:14px;padding:14px;border-radius:16px}
     .claim .ico{width:64px;height:64px;font-size:20px;border-radius:12px}
     .claim h3{font-size:16px}
@@ -409,7 +392,6 @@
       <a href="#participar">Cómo participar</a>
       <a href="#premio">El premio</a>
       <a href="#producto">Finish Diamond</a>
-      <a href="#faq">Preguntas</a>
     </nav>
   </div>
 </header>
@@ -422,7 +404,6 @@
         <a href="#participar">Cómo participar</a>
         <a href="#premio">El premio</a>
         <a href="#producto">Finish Diamond</a>
-        <a href="#faq">Preguntas</a>
       </div>
     </nav>
   </header>
@@ -487,36 +468,20 @@
           </div>
         </div>
       </div>
+      <p class="disclaimer"><sup>1</sup> vs Ultimate Plus basado en comparación de peso. <sup>2</sup> La mejor limpieza y brillo dentro de la gama Finish corresponde a Finish Ultimate Diamond. <sup>3</sup> La marca Finish es la nº1 en ventas globales por valor en la categoría de Lavavajillas Automático (fuente: datos Nielsen IQ RMS).</p>
       <div class="pans" id="ollas">
         <img class="pan reveal" src="assets/sarten.webp" width="712" height="1200" alt="Sartén limpia con una pastilla Finish Diamond">
         <div class="reveal">
           <span class="red-tag">NUESTRO Nº1</span>
           <h3 class="pans-title">En ollas<br>y sartenes</h3>
           <p class="lead">Grasa quemada, restos pegados, fondos imposibles… Finish Diamond arranca la suciedad más difícil de ollas y sartenes y deja la vajilla con <b>la mejor limpieza y brillo</b> de la gama Finish<sup>2</sup>.</p>
+          <p class="disclaimer"><sup>2</sup> La mejor limpieza y brillo dentro de la gama Finish corresponde a Finish Ultimate Diamond.</p>
         </div>
       </div>
     </div>
   </section>
 
 
-  <!-- FAQ -->
-  <section class="faq" id="faq">
-    <div class="wrap">
-      <h2 class="reveal">Preguntas frecuentes</h2>
-      <div class="faq-list">
-        <details class="reveal"><summary>¿Quién puede participar?</summary>
-          <p>Cualquier persona mayor de edad, residente en <span class="tbd">[territorio]</span> y socia de El Club Carrefour, que compre Finish Diamond durante el periodo promocional.</p></details>
-        <details class="reveal"><summary>¿Cómo participo?</summary>
-          <p>Después de comprar 1 pack de Finish Diamond pasando tu tarjeta de El Club Carrefour, pulsa «Quiero participar», rellena el formulario con tus datos y sube una foto del ticket de compra.</p></details>
-        <details class="reveal"><summary>¿Cuántas veces puedo participar?</summary>
-          <p>Cada compra válida de un pack de Finish Diamond con tu tarjeta suma una participación, <span class="tbd">[con un máximo de X por persona / sin límite]</span>.</p></details>
-        <details class="reveal"><summary>¿Vale la compra online?</summary>
-          <p><span class="tbd">[Sí / No]</span>, las compras en carrefour.es identificadas con tu cuenta de El Club Carrefour <span class="tbd">[también participan]</span>.</p></details>
-        <details class="reveal"><summary>¿Cuándo es el sorteo y cómo sabré si he ganado?</summary>
-          <p>El sorteo se celebrará el <span class="tbd">[fecha]</span> ante notario. Contactaremos con la persona ganadora a través de los datos de su cuenta de El Club Carrefour.</p></details>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer id="bases">
@@ -532,7 +497,6 @@
           <li><a href="#participar">Cómo participar</a></li>
           <li><a href="#premio">El premio</a></li>
           <li><a href="#producto">Finish Diamond</a></li>
-          <li><a href="#faq">Preguntas frecuentes</a></li>
           <li><a href="#" data-todo="URL contacto">Contacto</a></li>
         </ul>
       </div>
@@ -546,8 +510,7 @@
       </div>
     </div>
     <div class="legal">
-      <p>Promoción válida del 1 de enero al 31 de diciembre de 2027 en <span class="tbd">[centros participantes]</span>, exclusiva para socios de El Club Carrefour mayores de 18 años. Consulta las <a href="#bases-legales" data-modal="m-bases">bases legales</a> completas. Más info en <a href="https://finishdiamante.es" target="_blank" rel="noopener">finishdiamante.es</a>.</p>
-      <p>1. vs Ultimate Plus basado en comparación de peso. 2. La mejor limpieza y brillo dentro de la gama Finish corresponde a Finish Ultimate Diamond. 3. La marca Finish es la nº1 en ventas globales por valor en la categoría de Lavavajillas Automático (fuente: datos Nielsen IQ RMS).</p>
+      <p>Promoción válida del 1 de enero al 31 de diciembre de 2027 en <span class="tbd">[centros participantes]</span>, exclusiva para socios de El Club Carrefour mayores de 18 años. Consulta las <a href="#bases-legales" data-modal="m-bases">bases legales</a> completas.</p>
     </div>
     <div class="bottom">
       <p>© 2026 <span class="tbd">[Titular / razón social]</span>. Todos los derechos reservados.</p>
@@ -749,7 +712,7 @@
   Track.track('visita', store.get('cookieConsent') === 'accepted' ? (Track.recurrente ? 'Recurrente' : 'Nueva') : '');
 
   // Secciones vistas (una vez por carga)
-  const SECCIONES = {participar:'Cómo participar', premio:'El premio', producto:'Producto', ollas:'Ollas y sartenes', faq:'Preguntas frecuentes', bases:'Footer legal'};
+  const SECCIONES = {participar:'Cómo participar', premio:'El premio', producto:'Producto', ollas:'Ollas y sartenes', bases:'Footer legal'};
   const seen = new IntersectionObserver(entries => entries.forEach(e => {
     if (e.isIntersecting){ Track.track('seccion', SECCIONES[e.target.id]); seen.unobserve(e.target); }
   }), {rootMargin: '-35% 0px -35% 0px'}); // cuenta cuando la sección cruza la franja central de la pantalla
@@ -769,7 +732,7 @@
 
   // Clics
   document.addEventListener('click', e => {
-    const el = e.target.closest('a, button, summary');
+    const el = e.target.closest('a, button');
     if (!el) return;
     if (el.classList.contains('js-participar')){
       Track.track('clic_participar', el.dataset.loc || 'otro');
@@ -783,10 +746,6 @@
         Track.flush(true);
         Preloader.show('Abriendo el formulario');
       }
-      return;
-    }
-    if (el.tagName === 'SUMMARY'){
-      if (!el.parentElement.open) Track.track('faq', el.textContent.trim());
       return;
     }
     if (el.dataset.consent){ Track.track('cookies', el.dataset.consent); return; }
