@@ -101,7 +101,7 @@
   /* ---------- Hero ---------- */
   .hero{
     position:relative;background:#0b4fa6 url(assets/kv-vertical.jpg) center top/cover no-repeat;
-    aspect-ratio:1080/1818;width:100%;
+    aspect-ratio:1080/1763;width:100%;
   }
   .hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .hero-nav{position:absolute;inset:0 0 auto 0;display:none}
@@ -170,6 +170,7 @@
 
   /* ---------- Premio ---------- */
   .prize .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,80px);align-items:center}
+  @media (max-width:860px){.prize h2 .ln{display:block}}
   .prize h2 em{font-style:normal;display:block;font-size:.55em;margin-top:.35em;opacity:.95}
   .prize .lead{margin:22px 0 0}
   .prize-note{margin-top:26px;display:grid;gap:10px;max-width:52ch;padding:18px 22px;border-radius:18px;
@@ -482,7 +483,7 @@
     <div class="wrap">
       <div class="reveal">
         <span class="eyebrow gold">EL PREMIO</span>
-        <h2>Un diamante <span class="gold-text">cada mes</span> <em>con la compra de Finish Diamond</em></h2>
+        <h2><span class="ln">Un diamante</span> <span class="gold-text ln">cada mes</span> <em>con la compra de Finish Diamond</em></h2>
         <span class="gold-rule left" aria-hidden="true"></span>
         <p class="lead">Durante todo 2027 sorteamos un diamante auténtico al mes: 12 diamantes y 12 oportunidades de brillar. Compra Finish Diamond, sube tu ticket y entra en el sorteo.</p>
         <div class="prize-note">
@@ -543,7 +544,7 @@
         <div class="reveal">
           <span class="red-tag">NUESTRO Nº1</span>
           <h3 class="pans-title">En ollas<br><span class="gold-text">y sartenes</span></h3>
-          <p class="lead">Pasa la pastilla por la sartén y descubre el antes y el después: Finish Diamond arranca la grasa quemada y los restos más pegados.</p>
+          <p class="lead">Descubre el poder de Finish Diamond: desliza la pastilla sobre la sartén y comprueba cómo elimina la grasa quemada y los restos de comida incrustados.</p>
           <div class="scrub-meter" aria-live="polite"><span class="bar"><i id="scrubBar"></i></span><output id="scrubPct">0 % limpia</output></div>
           <button class="btn btn-ghost btn-sm" id="scrubBtn" type="button">Ver el después</button>
         </div>
