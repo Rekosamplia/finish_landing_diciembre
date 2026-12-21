@@ -346,7 +346,8 @@
 
   /* ---------- Modales legales ---------- */
   .legal-modal{
-    width:min(780px,calc(100% - 24px));max-height:min(86vh,900px);padding:0;border:0;border-radius:22px;
+    position:fixed;inset:0;margin:auto;
+    width:min(780px,calc(100% - 24px));height:fit-content;max-height:min(86vh,900px);max-height:min(86dvh,900px);padding:0;border:0;border-radius:22px;
     background:#fff;color:#14264b;box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden;
   }
   .legal-modal[open]{display:flex;flex-direction:column;animation:modalIn .3s cubic-bezier(.2,.8,.2,1)}
@@ -372,7 +373,7 @@
   .lm-note{background:#f2f5fb;border-left:4px solid var(--red);border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:18px}
   .lm-updated{font-size:12.5px;color:#7c86a3;margin-top:22px}
   body.modal-open{overflow:hidden}
-  @media (max-width:560px){.legal-modal{border-radius:18px}.lm-head{padding:16px 18px}.lm-body{padding:18px 18px 26px;font-size:14.5px}}
+  @media (max-width:560px){.legal-modal{border-radius:18px}.lm-head{padding:16px 18px}.lm-body{padding:18px 18px 26px;font-size:14.5px}.lm-body table{font-size:12.5px}.lm-body th,.lm-body td{padding:6px 6px;hyphens:auto}.lm-body td:first-child{overflow-wrap:anywhere}}
 
   /* Placeholders a completar */
   .tbd{background:rgba(255,229,0,.18);outline:1px dashed var(--yellow);border-radius:4px;padding:0 .25em}
